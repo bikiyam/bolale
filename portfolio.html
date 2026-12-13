@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolale Creatives — Digital Studio & Design</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans & Inter Fonts for a sharp, bespoke studio feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#040905',
+                        brandSurface: '#09110b',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        },
+                        brandPink: '#c517d1',
+                        brandYellow: {
+                            DEFAULT: '#eab308',
+                            glow: '#ca8a04',
+                            light: '#fef08a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --bg-primary: #040905;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle organic film grain overlay to keep the dark background tactile & human */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Custom smooth scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #22c55e, #eab308);
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Section-to-section smooth reveal choreography */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger helpers for grid items */
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+        .stagger-4 { transition-delay: 320ms; }
+        .stagger-5 { transition-delay: 400ms; }
+
+        /* Organic ambient spotlight behind sections */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(21, 128, 61, 0.16) 0%, rgba(4, 9, 5, 0) 70%);
+        }
+
+        /* Seamless gradient bridge between dark sections */
+        .section-bridge-top {
+            background: linear-gradient(to bottom, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+        .section-bridge-bottom {
+            background: linear-gradient(to top, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+
+        /* Subtle interactive pulse for live indicator */
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.92); }
+        }
+        .live-dot {
+            animation: softPulse 2.4s infinite ease-in-out;
+        }
+
+        /* Clean custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040905;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #18271c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased noise-bg">
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Ambient Top Gradient & Optional Subtle Texture Image -->
+    <div class="fixed inset-0 pointer-events-none z-[-2] ambient-glow"></div>
+    <img src="/assets/bg.jpg" alt="" onerror="this.style.display='none'" class="fixed inset-0 w-full h-full object-cover z-[-3] blur-3xl opacity-15 pointer-events-none">
+
+    <!-- NAVIGATION BAR -->
+        <header id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            
+            <!-- Brand Identity -->
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <!-- Desktop Pill Navigation (Hover background strictly black) -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 backdrop-blur-md rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">About Us</a>
+                <a href="/web.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors duration-200">
+                    Portfolio
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">About Us</a>
+            <a href="/web.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Contact Us</a>
+        </div>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="w-screen h-screen absolute top-0 right-0 flex items-center text-center">
+        <div class=" items-center text-2xl font-extrabold tracking-tighter text-white mx-auto">
+            <p class="mx-auto text-3xl mb-2 text-brandGreen uppercase font-black">Portfolio</p>
+            <div id="comingSoon" class="flex text-center"></div>
+            <span class="ml-2 h-[0.8em] w-[3px] bg-lime-300 
+                        shadow-[0_0_15px_#B5FF65] animate-pulse"></span>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <footer class="w-full bg-black py-6">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-100/45">
+            <p>&copy; 2026 Bolale Creatives Studio. Addis Ababa, Ethiopia.</p>
+            <div class="flex items-center gap-5">
+                <a href="/services.html" class="hover:text-brandGreen transition-colors">Services</a>
+                <a href="/Prices.html" class="hover:text-brandGreen transition-colors">Pricing</a>
+                <a href="/portfolio.html" class="hover:text-brandGreen transition-colors">Portfolio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const container = document.getElementById("comingSoon");
+        const phrase = "Coming Soon";
+
+        const letters = [...phrase].map(char => {
+            const span = document.createElement("span");
+
+            span.textContent = char === " " ? "\u00A0" : char;
+
+            span.className = `
+                inline-block opacity-0 translate-y-6 scale-75 blur-md
+                transition-all duration-500 ease-out
+            `;
+
+            container.appendChild(span);
+            return span;
+        });
+
+        const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+        async function animateComingSoon() {
+            while (true) {
+
+                // Type in
+                for (let i = 0; i < letters.length; i++) {
+                    letters[i].classList.remove(
+                        "opacity-0", "translate-y-6", "scale-75", "blur-md"
+                    );
+
+                    letters[i].classList.add(
+                        "opacity-100", "translate-y-0", "scale-100", "blur-0"
+                    );
+
+                    await sleep(110);
+                }
+
+                // Hold
+                await sleep(1800);
+
+                // Glitch out
+                for (let i = letters.length - 1; i >= 0; i--) {
+                    letters[i].classList.remove(
+                        "opacity-100", "translate-y-0", "scale-100", "blur-0"
+                    );
+
+                    letters[i].classList.add(
+                        "opacity-0", "-translate-y-4", "scale-90", "blur-md"
+                    );
+
+                    await sleep(55);
+                }
+
+                await sleep(450);
+            }
+        }
+
+        animateComingSoon();
+    </script>
+</body>
+</html>

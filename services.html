@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Bolale Creatives</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans & Inter Fonts matching indexremake.html & about.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+        
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#040905',
+                        brandSurface: '#070e09',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        },
+                        brandYellow: {
+                            DEFAULT: '#eab308',
+                            glow: '#ca8a04',
+                            light: '#fef08a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #040905;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle organic film grain texture */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Top scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #22c55e, #eab308);
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Smooth section-to-section reveal choreography */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays */
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+        .stagger-4 { transition-delay: 320ms; }
+
+        /* Organic ambient spotlight */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(21, 128, 61, 0.16) 0%, rgba(4, 9, 5, 0) 70%);
+        }
+
+        /* Seamless gradient bridges between sections */
+        .section-bridge-to-dark {
+            background: linear-gradient(to bottom, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+        .section-bridge-from-dark {
+            background: linear-gradient(to top, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+
+        /* Clean custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040905;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #142618;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased noise-bg">
+    
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Ambient Top Gradient & Subtle Texture -->
+    <div class="fixed inset-0 pointer-events-none z-[-2] ambient-glow"></div>
+    <img src="/assets/bg.jpg" alt="" onerror="this.style.display='none'" class="fixed inset-0 w-full h-full object-cover z-[-3] blur-3xl opacity-15 pointer-events-none">
+
+    <!-- NAVIGATION BAR (No grey boxes or harsh borders) -->
+    <header class="sticky top-0 z-50 bg-[#040905]/85 backdrop-blur-xl">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">About Us</a>
+                <a href="/Web.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full text-brandGreen bg-black font-semibold ">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors">
+                    Portfolio
+                </a>
+                <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">About Us</a>
+            <a href="/Web.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Contact</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO OVERVIEW & DISCIPLINES SECTION -->
+        <section id="services-section" class="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-4  pb-20 lg:pt-8 lg:pb-24">
+            <div class="text-center max-w-5xl mx-auto mb-12 reveal-block">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.06] text-white">
+                    Services <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGreen via-white to-brandGreen">We Provide</span>
+                </h1>
+                <span class="text-white text-xs font-bold uppercase tracking-[0.2em] block mt-4">
+                    Creative Fast Execution
+                </span>
+            </div>
+
+            <!-- 4 Core Pillar Pills (Pure forest-black surfaces, zero grey backgrounds or borders) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <a href="#service-web" class="reveal-block stagger-1 flex items-center gap-4 bg-[#071009] hover:bg-black p-5 rounded-2xl transition-all duration-300 group">
+                    <div class="p-3 bg-brandGreen/10 rounded-xl text-brandGreen">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white tracking-wide uppercase">Website Development</h4>
+                        <p class="text-xs text-emerald-100/50 mt-0.5">Custom Web & UI/UX</p>
+                    </div>
+                </a>
+
+                <a href="#service-graphics" class="reveal-block stagger-2 flex items-center gap-4 bg-[#071009] hover:bg-black p-5 rounded-2xl transition-all duration-300 group">
+                    <div class="p-3 bg-brandYellow/10 rounded-xl text-brandYellow">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white tracking-wide uppercase ">Graphics Design</h4>
+                        <p class="text-xs text-emerald-100/50 mt-0.5">Logos, Banners & Print</p>
+                    </div>
+                </a>
+
+                <a href="#service-video" class="reveal-block stagger-3 flex items-center gap-4 bg-[#071009] hover:bg-black p-5 rounded-2xl transition-all duration-300 group">
+                    <div class="p-3 bg-brandGreen/10 rounded-xl text-brandGreen">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white tracking-wide uppercase">Video Editing</h4>
+                        <p class="text-xs text-emerald-100/50 mt-0.5">Motion & Post-Production</p>
+                    </div>
+                </a>
+
+                <a href="#service-mural" class="reveal-block stagger-4 flex items-center gap-4 bg-[#071009] hover:bg-black p-5 rounded-2xl transition-all duration-300 group">
+                    <div class="p-3 bg-brandYellow/10 rounded-xl text-brandYellow">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white tracking-wide uppercase">Mural Arts</h4>
+                        <p class="text-xs text-emerald-100/50 mt-0.5">Custom Wall Paintings</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Studio Quick-Connect Card (Borderless deep forest surface, matching your indexremake card layout) -->
+            <div class="mx-auto reveal-block stagger-2">
+                <div class="bg-[#071009] rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                    <div class="flex items-center justify-between pb-5">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">Table of Cotents</span>
+                            <h2 class="text-xl font-bold text-white mt-0.5"></h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-brandGreen/15 text-brandGreen text-[11px] font-semibold">
+                            Open Now
+                        </span>
+                    </div>
+
+                    <!-- Clean Service List (No grey dividers) -->
+                    <div class="space-y-1 my-2 lg:grid grid-cols-2 gap-8">
+                        <a href="#service-web" class="py-3.5 px-3 -mx-3 rounded-xl bg-black/30 hover:bg-black flex items-center justify-between group transition-colors">
+                            <div>
+                                <h3 class="text-sm font-semibold text-white group-hover:text-brandGreen transition-colors">Websites & Web Applications</h3>
+                                <p class="text-xs text-emerald-100/55 mt-0.5">Custom UI, Fast responsive builds & Full-stack systems</p>
+                            </div>
+                            <span class="text-xs font-mono text-brandGreen/70">01</span>
+                        </a>
+                        <a href="#service-graphics" class="py-3.5 px-3 -mx-3 rounded-xl bg-black/30 hover:bg-black flex items-center justify-between group transition-colors">
+                            <div>
+                                <h3 class="text-sm font-semibold text-white group-hover:text-brandGreen transition-colors">Brand Identity & Graphic Design</h3>
+                                <p class="text-xs text-emerald-100/55 mt-0.5">Logos, Social media kits, Business Card Design & Print & Packaging</p>
+                            </div>
+                            <span class="text-xs font-mono text-brandGreen/70">02</span>
+                        </a>
+                        <a href="#service-video" class="py-3.5 px-3 -mx-3 rounded-xl bg-black/30 hover:bg-black flex items-center justify-between group transition-colors">
+                            <div>
+                                <h3 class="text-sm font-semibold text-white group-hover:text-brandGreen transition-colors">Video Editing & Motion Graphics</h3>
+                                <p class="text-xs text-emerald-100/55 mt-0.5">Commercial reels, 2D animations & Promotional edits</p>
+                            </div>
+                            <span class="text-xs font-mono text-brandGreen/70">03</span>
+                        </a>
+                        <a href="#service-mural" class="py-3.5 px-3 -mx-3 rounded-xl bg-black/30 hover:bg-black flex items-center justify-between group transition-colors">
+                            <div>
+                                <h3 class="text-sm font-semibold text-white group-hover:text-brandGreen transition-colors">Custom Mural Arts</h3>
+                                <p class="text-xs text-emerald-100/55 mt-0.5">Hand-painted commercial & interior wall art</p>
+                            </div>
+                            <span class="text-xs font-mono text-brandGreen/70">04</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SMOOTH TRANSITION BRIDGE INTO STACKED SERVICE SHOWCASE -->
+        <div class="h-16 w-full section-bridge-to-dark"></div>
+
+        <!-- STACKED STICKY SERVICE CARDS (Preserved stacking transition, fixed responsive layout, zero grey/borders) -->
+        <section class="w-full bg-[#000501] py-16 lg:py-24">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12 lg:space-y-20">
+
+                <!-- 1st Service Card: Website Development -->
+                <div id="service-web" class="lg:sticky lg:top-[96px] z-10 bg-black/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl transition-transform duration-500 relative overflow-hidden group">
+                    <div class="absolute -right-20 -top-20 w-56 h-56 bg-brandGreen/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white uppercase tracking-tight mb-6 lg:mb-8">
+                        Website Development
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 h-[300px] sm:h-[420px] lg:h-[480px]">
+                            <img src="/assets/webpage.jpg" alt="Website Development" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                            <div class="hidden w-full h-full flex-col justify-end p-8 bg-gradient-to-br from-[#08170c] to-black">
+                                <span class="text-xs font-mono text-brandGreen uppercase tracking-widest">01 • Web Engineering</span>
+                                <p class="text-2xl font-bold text-white mt-2">Fast, responsive web platforms built for Ethiopian businesses.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <span class="inline-block bg-brandGreen/15 text-brandGreen text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
+                                    10+ Professional Websites Delivered
+                                </span>
+                                <h4 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                                    Responsive Websites & Web Apps
+                                </h4>
+                                <p class="text-emerald-100/70 text-sm sm:text-base mt-3 leading-relaxed">
+                                    We develop high-performance, user-friendly websites for Ethiopian businesses and organizations. Every build includes dedicated maintenance support and clean visual UI/UX crafted around your audience.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                                <div>
+                                    <p class="text-xs font-bold text-brandGreen uppercase tracking-widest mb-3">Types of Websites We Deliver</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Static & Corporate Websites</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Personal & Creative Portfolios</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Inventory & Product Catalog Systems</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Full E-Commerce Stores</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs font-bold text-emerald-100/50 uppercase tracking-widest mb-3">Sectors We Primarily Serve</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-emerald-100/80">
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Architecture & Engineering Firms</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Cafes, Hotels & Restaurants</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Startups & Growing Enterprises</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex gap-4">
+                                <a href="/Prices.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brandGreen hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider transition-all">
+                                    View Web Temlates →
+                                </a>
+                                <a href="/Prices.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brandGreen hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider transition-all">
+                                    View Portfolio →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2nd Service Card: Graphics Design -->
+                <div id="service-graphics" class="lg:sticky lg:top-[128px] z-20 bg-[#050c07] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl transition-transform duration-500 relative overflow-hidden group">
+                    <div class="absolute -right-20 -top-20 w-56 h-56 bg-brandYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white uppercase tracking-tight mb-6 lg:mb-8">
+                        Graphics Design
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 h-[300px] sm:h-[420px] lg:h-[480px]">
+                            <img src="/assets/graphics1.jpg" alt="Graphics Design" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                            <div class="hidden w-full h-full flex-col justify-end p-8 bg-gradient-to-br from-[#141708] to-black">
+                                <span class="text-xs font-mono text-brandYellow uppercase tracking-widest">02 • Brand Identity</span>
+                                <p class="text-2xl font-bold text-white mt-2">Distinctive brand marks, posters, and print collateral.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="inline-block bg-brandGreen/15 text-brandGreen text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                                        10+ Brand Logos Created
+                                    </span>
+                                    <span class="inline-block bg-brandYellow/15 text-brandYellow text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                                        30+ Commercial Graphics Delivered
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                                    Logo Designs, Banners & Print
+                                </h4>
+                                <p class="text-emerald-100/70 text-sm sm:text-base mt-3 leading-relaxed">
+                                    We craft memorable brand logos, event posters, and print-ready business cards. From initial concept sketching to refined vector illustration, every piece gives your brand unmistakable authority.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                                <div>
+                                    <p class="text-xs font-bold text-brandGreen uppercase tracking-widest mb-3">Design Deliverables</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Custom Brand Identity & Logo Design</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Promotional Banners & Event Posters</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Business Cards & Print-Ready Assets</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs font-bold text-emerald-100/50 uppercase tracking-widest mb-3">Sectors We Primarily Serve</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-emerald-100/80">
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Architecture & Real Estate Firms</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Cafes, Hotels & Restaurants</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="/portfolio.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brandGreen/15 hover:bg-brandGreen text-brandGreen hover:text-black font-bold text-xs uppercase tracking-wider transition-all">
+                                    See Designs →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Service Card: Video Editing -->
+                <div id="service-video" class="lg:sticky lg:top-[160px] z-30 bg-black rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl transition-transform duration-500 relative overflow-hidden group">
+                    <div class="absolute -right-20 -top-20 w-56 h-56 bg-brandGreen/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white uppercase tracking-tight mb-6 lg:mb-8">
+                        Video Editing
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 h-[300px] sm:h-[420px] lg:h-[480px]">
+                            <img src="/assets/video.jpg" alt="Video Editing & Motion Graphics" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                            <div class="hidden w-full h-full flex-col justify-end p-8 bg-gradient-to-br from-[#08170c] to-black">
+                                <span class="text-xs font-mono text-brandGreen uppercase tracking-widest">03 • Post-Production</span>
+                                <p class="text-2xl font-bold text-white mt-2">High-retention edits, commercial spots & motion graphics.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <span class="inline-block bg-brandGreen/15 text-brandGreen text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
+                                    20+ Videos Edited & Delivered
+                                </span>
+                                <h4 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                                    Eye-Catching Edits & Motion
+                                </h4>
+                                <p class="text-emerald-100/70 text-sm sm:text-base mt-3 leading-relaxed">
+                                    We provide fast, precision video post-production tailored to your brief—combining clean pacing, color grading, sound design, and custom motion graphics. <span class="text-white/80 font-medium">(Focused exclusively on post-production & editing.)</span>
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                                <div>
+                                    <p class="text-xs font-bold text-brandGreen uppercase tracking-widest mb-3">Video Formats We Edit</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>3D & 2D Logo Animations</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Commercial & Product Advertisements</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Event Recaps (Weddings, Graduations, Ceremonies)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Music Videos & Short-Form Reels</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs font-bold text-emerald-100/50 uppercase tracking-widest mb-3">Focus Areas</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-emerald-100/80">
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>TikTok & Social Promotional Videos</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Dynamic Motion Graphics</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="/Contact.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brandGreen/15 hover:bg-brandGreen text-brandGreen hover:text-black font-bold text-xs uppercase tracking-wider transition-all">
+                                    Watch Edits→
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4th Service Card: Mural Arts -->
+                <div id="service-mural" class="lg:sticky lg:top-[192px] z-40 bg-[#050c07] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl transition-transform duration-500 relative overflow-hidden group">
+                    <div class="absolute -right-20 -top-20 w-56 h-56 bg-brandYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white uppercase tracking-tight mb-6 lg:mb-8">
+                        Mural Arts
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 h-[300px] sm:h-[420px] lg:h-[480px]">
+                            <img src="/assets/mural.jpg" alt="Custom Mural Arts" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                            <div class="hidden w-full h-full flex-col justify-end p-8 bg-gradient-to-br from-[#141708] to-black">
+                                <span class="text-xs font-mono text-brandYellow uppercase tracking-widest">04 • Spatial Painting</span>
+                                <p class="text-2xl font-bold text-white mt-2">Hand-painted commercial and residential wall art.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <span class="inline-block bg-brandYellow/15 text-brandYellow text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
+                                    5+ Custom Walls Painted
+                                </span>
+                                <h4 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                                    Statement Walls & Spatial Art
+                                </h4>
+                                <p class="text-emerald-100/70 text-sm sm:text-base mt-3 leading-relaxed">
+                                    We design and hand-paint bespoke murals for commercial interiors and private residences—developing original visual concepts that transform blank architecture into memorable landmarks.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                                <div>
+                                    <p class="text-xs font-bold text-brandGreen uppercase tracking-widest mb-3">Types of Murals We Paint</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Commercial Spaces (Schools, Cafes, Restaurants & Offices)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandGreen mt-2 flex-shrink-0"></span>
+                                            <span>Private Homes & Living Spaces</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs font-bold text-emerald-100/50 uppercase tracking-widest mb-3">Sectors We Primarily Serve</p>
+                                    <ul class="space-y-2.5 text-sm font-medium text-emerald-100/80">
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Architecture & Interior Design Studios</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brandYellow flex-shrink-0"></span>
+                                            <span>Cafes, Hotels & Restaurants</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="/Contact.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brandGreen hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider transition-all">
+                                    Made Murals →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SMOOTH TRANSITION BRIDGE OUT OF STACKED SERVICES -->
+        <div class="h-16 w-full section-bridge-from-dark"></div>
+
+        <!-- WHY CHOOSE US SECTION (Consistent with about.html & indexremake.html) -->
+        <section class="w-full py-20 lg:py-28">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 reveal-block">
+                <div class="max-w-3xl space-y-5">
+                    <span class="text-brandGreen text-xs font-bold uppercase tracking-[0.2em] block">Bolale Guarantees</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Why Choose Us?</h2>
+                    <p class="text-emerald-100/75 text-base sm:text-lg leading-relaxed">
+                        At Bolale Creatives, we work directly with business owners and managers across Ethiopia to deliver high-caliber digital and visual work tailored to their exact goals—consistently surpassing expectations.
+                    </p>
+                    <p class="text-emerald-100/60 text-base sm:text-lg leading-relaxed">
+                        Our team maintains rigorous standards of craftsmanship from initial concept to final handoff, backed by a disciplined schedule that ensures every project arrives right on time.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+                    <div class="rounded-2xl overflow-hidden bg-black/60 h-[260px] sm:h-[320px] group">
+                        <img src="/assets/mural2.jfif" alt="Mural Art Execution" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden bg-black/60 h-[260px] sm:h-[320px] group">
+                        <img src="/assets/webdesign2.jpg" alt="Web Interface Design" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+
+                <div>
+                    <a href="/portfolio.html" class="inline-block text-black py-3.5 px-8 bg-brandGreen hover:bg-emerald-400 font-bold text-sm uppercase tracking-wider rounded-xl transition-all duration-300 hover:scale-[1.02]">
+                        Explore Our Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Clean black surface, zero grey boxes or harsh borders) -->
+    <footer class="w-full text-white pt-16 pb-8 bg-black">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 items-start pb-12">
+            
+            <!-- Brand Info (6 Cols) -->
+            <div class="lg:col-span-6 space-y-5">
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-14 h-14 flex items-center justify-center bg-[#071009] rounded-2xl">
+                        <img src="/assets/bolaleB.png" alt="Bolale Creatives" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-2xl">
+                        <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-xl">B</span>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGreen opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brandGreen"></span>
+                        </span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-extrabold text-white tracking-widest uppercase leading-none">
+                            Bolale <span class="block text-brandGreen mt-1">Creatives</span>
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="max-w-md space-y-1.5">
+                    <p class="text-sm text-white font-semibold">
+                        Top-rated Digital & Creative Service Provider in Ethiopia.
+                    </p>
+                    <p class="text-sm text-emerald-100/60 leading-relaxed">
+                        Build your digital presence and brand identity with speed, precision, and craft.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Channels (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-emerald-100/50 tracking-[0.2em] uppercase mb-4">
+                    Contact Us
+                </h4>
+                <ul class="space-y-2.5 text-sm font-medium text-emerald-50/80">
+                    <li>
+                        <a href="tel:+251973340691" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>+251 973 340 691</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-[#229ED9] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.53-1.39.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.37-.49 1.02-.75 4-.17 6.67-.29 8-.35 3.82-.15 4.61-.17 5.13-.17.11 0 .37.03.54.17.14.12.18.28.2.44-.02.07-.02.14-.03.2z"/>
+                            </svg>
+                            <span>Telegram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@bolalecreatives.com" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Email Us</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                            </svg>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>X / Twitter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-emerald-100/50 tracking-[0.2em] uppercase mb-4">
+                    Quick Links
+                </h4>
+                <div class="text-sm font-medium text-emerald-50/80 flex flex-col gap-2.5">
+                    <a href="/services.html" class="hover:text-brandGreen transition-colors">Our Services</a>
+                    <a href="/Prices.html" class="hover:text-brandGreen transition-colors">Pricing & Packages</a>
+                    <a href="/portfolio.html" class="hover:text-brandGreen transition-colors">Selected Portfolio</a>
+                    <a href="/Contact.html" class="hover:text-brandGreen transition-colors">Request a Quote</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Strip -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-100/40">
+            <p>&copy; 2026 Bolale Creatives Studio. All rights reserved.</p>
+            <p>Addis Ababa, Ethiopia</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING TELEGRAM BUTTON -->
+    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 w-13 h-13 p-3.5 bg-brandGreen hover:bg-emerald-400 text-black rounded-full shadow-xl shadow-brandGreen/20 transition-all duration-300 hover:scale-105 flex items-center justify-center group" aria-label="Message Bolale Creatives on Telegram">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span class="absolute right-16 bg-black text-white font-semibold text-xs py-1.5 px-3 rounded-lg opacity-0 translate-x-2 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap shadow-lg">
+            Find Us On Telegram
+        </span>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Smooth Scroll Reveal Observer
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal-block').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 3. Navbar Backdrop & Top Scroll Progress Bar
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scrollProgress');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+                if (scrollProgress) {
+                    scrollProgress.style.width = `${scrollPercent}%`;
+                }
+
+                if (navbar) {
+                    if (scrollTop > 24) {
+                        navbar.classList.add('bg-[#040905]/85', 'backdrop-blur-xl');
+                    } else {
+                        navbar.classList.remove('bg-[#040905]/85', 'backdrop-blur-xl');
+                    }
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>

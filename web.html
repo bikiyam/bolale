@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Websites — Bolale Creatives</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans & Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#040905',
+                        brandSurface: '#071009',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040905;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(21, 128, 61, 0.16) 0%, rgba(4, 9, 5, 0) 70%);
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040905;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #142618;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased noise-bg">
+
+    <!-- Ambient Spotlight -->
+    <div class="fixed inset-0 pointer-events-none z-[-2] ambient-glow"></div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-[#040905]/85 backdrop-blur-xl">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">About Us</a>
+                <a href="/Web.html" class="px-4 py-2 rounded-full text-brandGreen bg-black font-semibold">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors">
+                    Portfolio
+                </a>
+                <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">About Us</a>
+            <a href="/Web.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Contact</a>
+        </div>
+    </header>
+
+    <!-- WEBSITES TEMPLATES SHOWCASE -->
+    <main class="flex-grow">
+        <section class="max-w-[90vw] lg:max-w-[80vw] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-20">
+            
+            <!-- Header & Category Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.04] text-white">
+                        Website <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGreen via-white to-brandGreen">Templates</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-emerald-100/70 mt-1.5 max-w-2xl">
+                        Explore our website templates. Choose and request custom branding in 2–3 days.
+                    </p>
+                </div>
+
+                <!-- Compact Filter Tabs -->
+                <div class="inline-flex flex-wrap gap-1.5 bg-[#071009] p-1.5 rounded-2xl shadow-xl self-start md:self-auto">
+                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-black text-brandGreen transition-colors">All (6)</button>
+                    <button type="button" data-filter="personal" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-emerald-100/70 hover:bg-black transition-colors">Portfolio</button>
+                    <button type="button" data-filter="business" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-emerald-100/70 hover:bg-black transition-colors">Business</button>
+                    <button type="button" data-filter="hospitality" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-emerald-100/70 hover:bg-black transition-colors">Hospitality</button>
+                    <button type="button" data-filter="commerce" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-emerald-100/70 hover:bg-black transition-colors">E-Commerce</button>
+                </div>
+            </div>
+
+            <!-- 3-COLUMN WEBSITE TEMPLATES GRID -->
+            <div id="templatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards dynamically rendered here -->
+            </div>
+
+        </section>
+    </main>
+
+    <!-- HERO PREVIEW MODAL -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-[#071009] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 bg-black/60">
+                <div>
+                    <h3 id="modalTitle" class="text-lg font-bold text-white">Template Preview</h3>
+                    <p id="modalDesc" class="text-xs text-emerald-100/60 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <a id="modalOrderLink" href="/Contact.html" class="px-4 py-2 rounded-xl bg-brandGreen hover:bg-black text-black hover:text-brandGreen font-bold text-xs transition-colors">
+                        Use This Template
+                    </a>
+                    <button id="closeModalBtn" aria-label="Close Preview" class="p-2 rounded-xl bg-black hover:bg-brandGreen text-white hover:text-black transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 sm:p-6 bg-black/40">
+                <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-black">
+                    <img id="modalImage" src="" alt="Template Hero Preview" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="w-full bg-black py-6">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-100/45">
+            <p>&copy; 2026 Bolale Creatives Studio. Addis Ababa, Ethiopia.</p>
+            <div class="flex items-center gap-5">
+                <a href="/services.html" class="hover:text-brandGreen transition-colors">Services</a>
+                <a href="/Prices.html" class="hover:text-brandGreen transition-colors">Pricing</a>
+                <a href="/Contact.html" class="hover:text-brandGreen transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const templates = [
+            {
+                id: 'bolalearchfirm1',
+                name: 'Architecture Firm 001',
+                category: 'business',
+                description: 'For construction firms, interior studios, and engineering consultancies, Minimalist architectural layouts.',
+                image: '/assets/arch1.png',
+                fallbackBg: 'from-[#081a10] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Addis%20Studio',
+                linkto: 'https://bolalearchfirm1.vercel.app/'
+            },
+            {
+                id: 'bolalehotel',
+                name: 'Hotel & Restaurant 001',
+                category: 'hospitality',
+                description: 'An Architecture Firm Design. Launchable, Basic and Easy to use design.',
+                image: '/assets/hotel1.png',
+                fallbackBg: 'from-[#1a1308] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Habesha%20Roast',
+                linkto: 'https://bolalehotel.vercel.app/'
+            },
+            {
+                id: 'bikibuy',
+                name: 'Ecommerce 001',
+                category: 'commerce',
+                description: 'High-converting e-commerce hero with featured product spotlight and Telebirr / Chapa checkout readiness.',
+                image: '/assets/ecom1.png',
+                fallbackBg: 'from-[#0a1c14] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Sheba%20Store',
+                linkto: 'https://bikibuy.vercel.app/'
+            },
+            {
+                id: 'eshetcoffee',
+                name: 'Coffee Export 001',
+                category: 'business',
+                description: 'Clean executive landing page designed for fintech startups, logistics companies, and B2B agencies.',
+                image: '/assets/coffee1.png',
+                fallbackBg: 'from-[#061812] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Bole%20Corporate',
+                linkto: 'https://eshetcoffee.vercel.app/'
+            },
+            {
+                id: 'kihlot',
+                name: 'Portfolio 001',
+                category: 'personal',
+                description: 'Full-bleed atmospheric hero with instant table reservation triggers and digital menu preview.',
+                image: '/assets/portfolio1.png',
+                fallbackBg: 'from-[#141809] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Zema%20Dining',
+                linkto: 'https://kihlot.vercel.app/'
+            },
+            {
+                id: 'bchroart',
+                name: 'Portfolio 002',
+                category: 'personal',
+                description: 'Bold lookbook-style storefront hero made for local fashion labels, leather goods, and artisan brands.',
+                image: '/assets/bchro.png',
+                fallbackBg: 'from-[#091c11] via-[#071009] to-black',
+                demoUrl: '/Contact.html?template=Kinet%20Apparel',
+                linkto: 'https://bchroart.vercel.app/'
+            }
+        ];
+
+        function renderTemplates(filter = 'all') {
+            const grid = document.getElementById('templatesGrid');
+            const filtered = filter === 'all' ? templates : templates.filter(t => t.category === filter);
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <article class="bg-[#071009] rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1" style="animation: fadeIn 0.35s ease forwards ${idx * 60}ms;">
+                    <div>
+                        <!-- Hero Section Photo Preview -->
+                        <div class="relative aspect-[16/10] w-full bg-gradient-to-br ${item.fallbackBg} overflow-hidden">
+                            <!-- Browser Top Bar Chrome -->
+                            <div class="inset-x-0 z-10 flex items-center px-3.5 py-2 bg-black/60 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500/60"></span>
+                                <span class="ml-2 text-[10px] font-mono text-emerald-100/50 truncate">${item.id}.vercel.app</span>
+                            </div>
+                            <img src="${item.image}" alt="${item.name} Hero Preview" onerror="this.style.opacity='0'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+
+                        <!-- Template Name & Little Description -->
+                        <div class="p-6 pb-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <h2 class="text-lg font-bold text-white group-hover:text-brandGreen transition-colors leading-snug">
+                                    ${item.name}
+                                </h2>
+                                <div class="flex gap-2">
+                                    <button type="button" data-id="${item.id}" class="watch-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brandGreen hover:bg-black text-black hover:text-brandGreen font-bold text-xs transition-colors shadow-md">
+                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                        </svg>
+                                    </button>
+                                    <a 
+                                        href="${item.linkto || '#'}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl bg-brandGreen hover:bg-black text-black hover:text-brandGreen font-bold text-xs transition-colors shadow-md"
+                                    >
+                                        <img src="/assets/diagonal.png" class="w-2.5 h-2.5">
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-emerald-100/65 mt-2.5 leading-relaxed">
+                                ${item.description}
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+                
+            // Attach modal preview handlers
+            document.querySelectorAll('.watch-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tpl = templates.find(t => t.id === btn.dataset.id);
+                    if (!tpl) return;
+                    document.getElementById('modalTitle').textContent = tpl.name;
+                    document.getElementById('modalDesc').textContent = tpl.description;
+                    document.getElementById('modalImage').src = tpl.image;
+                    document.getElementById('modalOrderLink').href = tpl.demoUrl;
+
+                    const modal = document.getElementById('previewModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTemplates('all');
+
+            // Filter tabs
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-black', 'text-brandGreen');
+                        b.classList.add('text-emerald-100/70');
+                    });
+                    btn.classList.add('bg-black', 'text-brandGreen');
+                    btn.classList.remove('text-emerald-100/70');
+                    renderTemplates(btn.dataset.filter);
+                });
+            });
+
+            // Close modal
+            const modal = document.getElementById('previewModal');
+            document.getElementById('closeModalBtn').addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>

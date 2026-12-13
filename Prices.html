@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — Bolale Creatives</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans & Inter Fonts matching index.html, about.html, and services.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+        
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#040905',
+                        brandSurface: '#071009',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #040905;
+            --accent-green: #22c55e;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle organic film grain texture */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Top scroll progress bar (Pure emerald green) */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #15803d, #22c55e);
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Smooth section-to-section reveal choreography */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+
+        /* Organic ambient spotlight */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(21, 128, 61, 0.16) 0%, rgba(4, 9, 5, 0) 70%);
+        }
+
+        /* Clean custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040905;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #142618;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased noise-bg">
+    
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Ambient Top Gradient & Subtle Texture -->
+    <div class="fixed inset-0 pointer-events-none z-[-2] ambient-glow"></div>
+    <img src="/assets/bg.jpg" alt="" onerror="this.style.display='none'" class="fixed inset-0 w-full h-full object-cover z-[-3] blur-3xl opacity-15 pointer-events-none">
+
+    <!-- NAVIGATION BAR (Consistent header, black-only hovers, zero grey or yellow) -->
+    <header id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            
+            <!-- Brand Identity -->
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <!-- Desktop Pill Navigation (Hover background strictly black) -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 backdrop-blur-md rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">About Us</a>
+                <a href="/web.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full text-brandGreen bg-black font-semibold">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors duration-200">
+                    Portfolio
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">About Us</a>
+            <a href="/web.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Contact Us</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- PRICING HEADER & DISCIPLINE FILTER TABS -->
+        <section class="relative mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-12 lg:pt-6">
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal-block">
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.06] text-white">
+                    Pricing <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGreen via-white to-brandGreen"> Plans</span>
+                </h1>
+                <span class="text-white text-xs font-bold uppercase tracking-[0.2em] block mt-2">
+                    Transparent Studio Rates
+                </span>
+
+                <!-- Discipline Switcher (Clean pill selector, hover bg-black) -->
+                <div class="inline-flex flex-wrap justify-center gap-1.5 bg-[#071009] p-1.5 rounded-2xl mt-8 shadow-xl">
+                    <button type="button" data-category="web" class="category-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-black text-brandGreen transition-colors">
+                        Web Development
+                    </button>
+                    <button type="button" data-category="graphics" class="category-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100/70 hover:bg-black transition-colors">
+                        Graphics Design
+                    </button>
+                    <button type="button" data-category="video" class="category-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100/70 hover:bg-black transition-colors">
+                        Video Editing
+                    </button>
+                    <button type="button" data-category="mural" class="category-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100/70 hover:bg-black transition-colors">
+                        Mural Arts
+                    </button>
+                    <button type="button" data-category="specials" class="category-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100/70 hover:bg-black transition-colors">
+                        Special Offers
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRICING CARDS CONTAINER (Uniform card proportions & equal heights across all categories) -->
+            <div class="mx-auto pt-4 lg:max-w-[80vw]">
+                <div id="pricingGrid" class="flex flex-wrap justify-center items-stretch gap-6">
+                    <!-- Cards dynamically rendered per selected category so every service has identical card proportions -->
+                </div>
+            </div>
+
+            <!-- Direct Studio Custom Quote Strip -->
+            <div class="max-w-4xl mx-auto mt-14 reveal-block">
+                <div class="bg-[#071009] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">Custom Scope?</span>
+                        <h2 class="text-xl font-bold text-white mt-1">You have a unique project?</h2>
+                        <p class="text-xs sm:text-sm text-emerald-100/60 mt-1">
+                            Call us or message us on Telegram for a quick conversation.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                        <a href="tel:+251973340691" class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-black hover:bg-black text-white font-semibold text-xs sm:text-sm transition-colors">
+                            +251 973 340 691
+                        </a>
+                        <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-brandGreen hover:bg-black text-black hover:text-brandGreen font-bold text-xs sm:text-sm transition-colors">
+                            Chat on Telegram →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Consistent with services.html, black-only hovers, zero grey/yellow) -->
+    <footer class="w-full text-white pt-16 pb-8 bg-black mt-12">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 items-start pb-12">
+            
+            <!-- Brand Info (6 Cols) -->
+            <div class="lg:col-span-6 space-y-5">
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-14 h-14 flex items-center justify-center bg-[#071009] rounded-2xl">
+                        <img src="/assets/bolaleB.png" alt="Bolale Creatives" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-2xl">
+                        <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-xl">B</span>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGreen opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brandGreen"></span>
+                        </span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-extrabold text-white tracking-widest uppercase leading-none">
+                            Bolale <span class="block text-brandGreen mt-1">Creatives</span>
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="max-w-md space-y-1.5">
+                    <p class="text-sm text-white font-semibold">
+                        Top-rated Digital & Creative Service Provider in Ethiopia.
+                    </p>
+                    <p class="text-sm text-emerald-100/60 leading-relaxed">
+                        Build your digital presence and brand identity with speed, precision, and craft.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Channels (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-emerald-100/50 tracking-[0.2em] uppercase mb-4">
+                    Contact Us
+                </h4>
+                <ul class="space-y-2.5 text-sm font-medium text-emerald-50/80">
+                    <li>
+                        <a href="tel:+251973340691" class="inline-flex items-center gap-3 px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">
+                            <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>+251 973 340 691</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">
+                            <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.53-1.39.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.37-.49 1.02-.75 4-.17 6.67-.29 8-.35 3.82-.15 4.61-.17 5.13-.17.11 0 .37.03.54.17.14.12.18.28.2.44-.02.07-.02.14-.03.2z"/>
+                            </svg>
+                            <span>Telegram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@bolalecreatives.com" class="inline-flex items-center gap-3 px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">
+                            <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Email Us</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-emerald-100/50 tracking-[0.2em] uppercase mb-4">
+                    Quick Links
+                </h4>
+                <div class="text-sm font-medium text-emerald-50/80 flex flex-col gap-2">
+                    <a href="/services.html" class="px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">Our Services</a>
+                    <a href="/Prices.html" class="px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">Pricing & Packages</a>
+                    <a href="/portfolio.html" class="px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">Selected Portfolio</a>
+                    <a href="/Contact.html" class="px-2 py-1 -mx-2 rounded-lg hover:bg-black transition-colors">Request a Quote</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Strip -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-100/40">
+            <p>&copy; 2026 Bolale Creatives Studio. All rights reserved.</p>
+            <p>Addis Ababa, Ethiopia</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING TELEGRAM BUTTON (Hover strictly black) -->
+    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 w-13 h-13 p-3.5 bg-brandGreen hover:bg-black text-black hover:text-brandGreen rounded-full shadow-xl shadow-brandGreen/20 transition-colors duration-200 flex items-center justify-center group" aria-label="Message Bolale Creatives on Telegram">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span class="absolute right-16 bg-black text-white font-semibold text-xs py-1.5 px-3 rounded-lg opacity-0 translate-x-2 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap shadow-lg">
+            Find Us On Telegram
+        </span>
+    </a>
+
+    <script>
+        // Pricing Tiers Dataset (Matches reference image card anatomy: Icon badge, Title, Subtitle, Price + Unit, Full-width Pill CTA, and Seal-Check Feature List)
+        const pricingData = {
+            web: [
+                {
+                    name: 'Portfolio Websites',
+                    subtitle: 'Personal Brands, Content Creators & Professionals',
+                    price: '9,999',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 00-16 0m8-10a5 5 0 100-10 5 5 0 000 10z"/></svg>`,
+                    features: [
+                        'Custom Designs (Upto 3 Pages)',
+                        'Mobile-first modern UI design',
+                        'Dynamic project showcase and galleries',
+                        'Social media profile integration',
+                        '5-day delivery turnaround (Working Days)',
+                        'Free Post-launch support'
+                    ]
+                },
+                {
+                    name: 'Starter',
+                    subtitle: 'For startups, small businesses & personal brands.',
+                    price: '20,000',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 4l3-6 3 6h-6z"/></svg>`,
+                    features: [
+                        'Up to 5 responsive pages',
+                        'Mobile-first modern UI design',
+                        'Contact information integration',
+                        'Basic SEO & performance optimization',
+                        '2-week delivery turnaround',
+                        'Free Post-launch support'
+                    ]
+                },
+                {
+                    name: 'Business',
+                    subtitle: 'For growing Brands, Companies & Firms.',
+                    price: '34,999',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`,
+                    features: [
+                        'Everything in Starter',
+                        'Up to 8 custom-designed pages',
+                        'Interactive portfolio or catalog',
+                        'Custom contact & quote forms',
+                        'Domain & hosting setup assistance',
+                        '30 days priority maintenance'
+                    ]
+                },
+                {
+                    name: 'Enterprise',
+                    subtitle: 'For e-commerce & custom systems',
+                    price: '50,000+',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
+                    features: [
+                        'Everything in Business',
+                        'Full-stack web application / store',
+                        'Local payment gateway integration',
+                        'Admin dashboard & inventory tools',
+                        'Advanced speed & security hardening',
+                        '60 days dedicated studio support'
+                    ]
+                }
+            ],
+            graphics: [
+                {
+                    name: 'Brand Logo Design',
+                    subtitle: 'For new ventures & creators',
+                    price: '9,900',
+                    unit: 'ETB / package',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`,
+                    features: [
+                        '3 original logo concepts (To choose from)',
+                        'Color palette & font guide',
+                        'Unlimited rounds of refinements',
+                        '1-week Full delivery turnaround',
+                        'High-res PNG, SVG & PDF files'
+                    ]
+                },
+                {
+                    name: 'Business Card Design / Poster Design',
+                    subtitle: 'For active businesses',
+                    price: '4,999',
+                    unit: 'ETB / package',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>`,
+                    features: [
+                        'Print-ready business card design',
+                        'Flyer or Poster design',
+                        'Social profile & banner sizing'
+                    ]
+                },
+                {
+                    name: 'Menu',
+                    subtitle: 'For Cafe & Restaurants',
+                    price: '300',
+                    unit: 'birr / unit',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>`,
+                    features: [
+                        'Foods List (Images & Prices)',
+                        'Printable design with Print'
+                    ]
+                }
+            ],
+            video: [
+                {
+                    name: 'Social Medial Promotions',
+                    subtitle: 'For TikTok, Reels & Shorts',
+                    price: '1,500',
+                    unit: 'birr / video',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                    features: [
+                        'Up to 60 seconds Edits',
+                        'Dynamic captions & pacing',
+                        'Color correction & audio mix',
+                        '2 rounds of edit revisions',
+                        '48-hour delivery turnaround',
+                        'Platform-ready 1080p export'
+                    ]
+                },
+                {
+                    name: 'Commercial',
+                    subtitle: 'For product ads & Brand promotions',
+                    price: '5,000',
+                    unit: 'ETB / video',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+                    features: [
+                        'Custom motion graphics & callouts',
+                        'Cinema color grading & SFX',
+                        'Licensed background music track'
+                    ]
+                },
+                {
+                    name: 'Event & Music Clips',
+                    subtitle: 'For ceremonies & full productions',
+                    price: '15,000+',
+                    unit: 'ETB / project',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>`,
+                    features: [
+                        'Multi-cam timeline synchronization',
+                        'Full narrative & rhythm cutting',
+                        'Custom title sequences & VFX',
+                        '4K master export delivery',
+                        'Dedicated post-production lead',
+                        'Teaser trailer cut included'
+                    ]
+                },
+                {
+                    name: 'Motion Graphics',
+                    subtitle: 'For ceremonies & full productions',
+                    price: '20,000+',
+                    unit: 'ETB / project',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>`,
+                    features: [
+                        '2D/3D logo intro & outro animation',
+                        'Custom title sequences & VFX',
+                        'Character Integration & Animation',
+                        '4K master export delivery',
+                        'Free Teaser trailer cut included'
+                    ]
+                }
+            ],
+            mural: [
+                {
+                    name: 'Pencil Sketches',
+                    subtitle: 'For homes, studios & offices',
+                    price: '1,500+',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+                    features: [
+                        'A4, A3, A2 Available',
+                        'Custom Photos',
+                        'For Gift and Surprises',
+                    ]
+                },
+                {
+                    name: 'Canvas Arts',
+                    subtitle: 'For Wall Decorations',
+                    price: '10,000+',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: true,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
+                    features: [
+                        'Custom art concepts',
+                        'Protective matte/satin topcoat',
+                        'Size Options'
+                    ]
+                },
+                {
+                    name: 'Wall Mural Arts',
+                    subtitle: 'For Rooms, Cafes, Schoold & Offices',
+                    price: '800+',
+                    unit: 'birr / m2 of wall',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                    features: [
+                        'Custom Wall Designs',
+                        'Fonts and Theme color Choices',
+                        '1-Week (Maximum) on-site completion',
+                        'All brushes & materials included',
+                        'Full room or exterior mural design',
+                        'Weather-resistant exterior coatings'
+                    ]
+                }
+            ],
+            specials: [
+                {
+                    name: 'Brand Building',
+                    subtitle: 'For Brands on their Startups',
+                    price: '25,000',
+                    unit: 'birr',
+                    ctaText: 'Get Started',
+                    popular: false,
+                    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                    features: [
+                        'Full Logo Design and Business Card Design',
+                        'Static Website Development',
+                        'Mural Art (For Studio, If needed)'
+                    ]
+                }
+            ]
+        };
+
+        // Seal-badge checkmark icon matching the reference image
+        const sealCheckSvg = (isPopular) => `
+            <svg class="w-5 h-5 flex-shrink-0 ${isPopular ? 'text-brandGreen' : 'text-emerald-100/70'}" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+            </svg>
+        `;
+
+        function renderPricingCards(category) {
+            const grid = document.getElementById('pricingGrid');
+            const tiers = pricingData[category] || pricingData.web;
+
+            // Keep exact same card width, padding, and proportions across all tabs (3-card tabs center with the exact same card width as 4-card tabs)
+            grid.className = 'flex flex-wrap justify-center items-stretch gap-6';
+
+            grid.innerHTML = tiers.map((tier, idx) => `
+                <div class="relative w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] min-h-[540px] bg-[#071009] rounded-3xl p-6 xl:p-7 shadow-2xl flex flex-col justify-between transition-opacity duration-300" style="animation: fadeInCard 0.35s ease forwards ${idx * 70}ms;">
+                    
+                    ${tier.popular ? `
+                        <!-- Tilted Corner Popular Badge (Styled in brand emerald green) -->
+                        <span class="absolute -top-3 -right-2 rotate-[10deg] bg-brandGreen text-black font-display font-extrabold text-xs tracking-wide px-4 py-1.5 rounded-xl shadow-lg">
+                            Popular
+                        </span>
+                    ` : ''}
+
+                    <div class="flex flex-col h-full">
+                        <!-- Top Rounded Square Icon Container -->
+                        <div class="w-11 h-11 rounded-xl bg-black text-brandGreen flex items-center justify-center mb-6 shadow-inner flex-shrink-0">
+                            ${tier.icon}
+                        </div>
+
+                        <!-- Tier Name & Fixed-Height Subtitle for Identical Proportions -->
+                        <h3 class="text-xl xl:text-2xl font-bold text-white tracking-tight">${tier.name}</h3>
+                        <p class="text-sm text-emerald-100/60 mt-1 min-h-[2.5rem] leading-snug">${tier.subtitle}</p>
+
+                        <!-- Price & Billing Unit -->
+                        <div class="flex items-baseline gap-1.5 mt-4 mb-6 whitespace-nowrap">
+                            <span class="text-2xl xl:text-[28px] font-extrabold text-white font-display tracking-tight">${tier.price}</span>
+                            <span class="text-xs text-emerald-100/50 font-medium">/ ${tier.unit}</span>
+                        </div>
+
+                        <!-- Full-Width Pill Button (Hover strictly bg-black) -->
+                        <a href="/Contact.html?plan=${encodeURIComponent(tier.name)}" class="block w-full text-center py-3.5 px-5 rounded-2xl font-semibold text-sm transition-colors duration-200 shadow-lg flex-shrink-0 ${
+                            tier.popular 
+                            ? 'bg-brandGreen text-black hover:bg-black hover:text-brandGreen' 
+                            : 'bg-black/80 text-white hover:bg-black'
+                        }">
+                            ${tier.ctaText}
+                        </a>
+
+                        <!-- Feature Checklist (Uniform 6-item list across every tier) -->
+                        <ul class="space-y-3.5 mt-7 flex-grow">
+                            ${tier.features.map(feat => `
+                                <li class="flex items-start gap-3 text-sm text-emerald-50/85 leading-snug">
+                                    <span class="mt-0.5">${sealCheckSvg(tier.popular)}</span>
+                                    <span>${feat}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initial Render
+            renderPricingCards('web');
+
+            // 2. Category Tab Switching
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-black', 'text-brandGreen');
+                        t.classList.add('text-emerald-100/70');
+                    });
+                    tab.classList.add('bg-black', 'text-brandGreen');
+                    tab.classList.remove('text-emerald-100/70');
+
+                    renderPricingCards(tab.dataset.category);
+                });
+            });
+
+            // 3. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 4. Smooth Scroll Reveal Observer
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal-block').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 5. Navbar Backdrop & Top Scroll Progress Bar
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scrollProgress');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+                if (scrollProgress) {
+                    scrollProgress.style.width = `${scrollPercent}%`;
+                }
+
+                if (navbar) {
+                    if (scrollTop > 24) {
+                        navbar.classList.add('bg-[#040905]/85', 'backdrop-blur-xl');
+                    } else {
+                        navbar.classList.remove('bg-[#040905]/85', 'backdrop-blur-xl');
+                    }
+                }
+            }, { passive: true });
+        });
+    </script>
+    <style>
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>

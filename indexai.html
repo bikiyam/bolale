@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" class="dark selection:bg-emerald-500 selection:text-black">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolale Creatives — 3D Spiral Experience</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Distinctive Editorial & Technical Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Three.js for Synchronized 3D Helical Architecture -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        syne: ['"Syne"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#030805',
+                        emeraldCore: '#10b981',
+                        neonLime: '#4ade80',
+                        solarGold: '#eab308'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Scroll track height determines total spiral rotation & upward climb */
+        #scroll-track {
+            height: 600vh;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Fixed viewport stage where the 3D spatial world lives */
+        #viewport-stage {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1300px;
+            perspective-origin: 50% 50%;
+            z-index: 10;
+        }
+
+        /* WebGL Background Helix Canvas */
+        #webgl-helix {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 3D Camera & World Containers */
+        #camera-rig {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        #spiral-world {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Individual Spiral Station Cards anchored around the cylinder */
+        .spiral-station {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: min(90vw, 820px);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            will-change: transform, opacity;
+            transition: opacity 0.25s ease-out;
+        }
+
+        /* Tactile Glassmorphic Architectural Panel */
+        .architectural-panel {
+            background: linear-gradient(145deg, rgba(8, 22, 14, 0.86) 0%, rgba(3, 10, 6, 0.94) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            box-shadow: 
+                0 25px 60px -15px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .architectural-panel:hover {
+            border-color: rgba(74, 222, 128, 0.55);
+            box-shadow: 
+                0 30px 70px -15px rgba(16, 185, 129, 0.22),
+                inset 0 1px 0 0 rgba(74, 222, 128, 0.2);
+        }
+
+        /* Subtle film grain overlay for organic tactile depth */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030805;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Subtle Organic Texture -->
+    <div class="noise-overlay"></div>
+
+    <!-- Three.js Synchronized Helical Spine & Light Particles -->
+    <canvas id="webgl-helix"></canvas>
+
+    <!-- Fixed Spatial HUD Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Emblem -->
+            <button onclick="flyToStation(0)" class="pointer-events-auto flex items-center gap-3 group text-left">
+                <div class="w-10 h-10 rounded-xl bg-emerald-950/90 border border-emerald-500/40 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-lg shadow-lg group-hover:scale-105 group-hover:border-emerald-400 transition-all">
+                    B
+                </div>
+                <div>
+                    <span class="font-syne font-extrabold text-base sm:text-lg tracking-wider text-white block leading-none">BOLALE</span>
+                    <span class="font-mono text-[10px] text-emerald-400/80 tracking-widest uppercase">CREATIVES // 3D</span>
+                </div>
+            </button>
+
+            <!-- Spiral Elevation Navigation Pills -->
+            <nav class="pointer-events-auto hidden md:flex items-center gap-1.5 bg-black/75 backdrop-blur-md border border-emerald-500/20 p-1.5 rounded-2xl">
+                <button onclick="flyToStation(0)" data-nav="0" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-emerald-500 text-black">
+                    01. Portal
+                </button>
+                <button onclick="flyToStation(1)" data-nav="1" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                    02. Studio
+                </button>
+                <button onclick="flyToStation(2)" data-nav="2" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                    03. Capabilities
+                </button>
+                <button onclick="flyToStation(3)" data-nav="3" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                    04. Crew
+                </button>
+                <button onclick="flyToStation(4)" data-nav="4" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                    05. Connect
+                </button>
+            </nav>
+
+            <!-- Direct Action CTA -->
+            <button onclick="flyToStation(4)" class="pointer-events-auto px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                Start Project
+            </button>
+        </div>
+    </header>
+
+    <!-- Right-Side Helical Altimeter / Elevation Gauge -->
+    <aside class="fixed right-4 sm:right-8 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-end gap-3 pointer-events-none">
+        <div class="font-mono text-[10px] text-emerald-400 tracking-widest uppercase bg-black/70 border border-emerald-500/25 px-2.5 py-1 rounded-lg backdrop-blur-md">
+            DEPTH: <span id="altitude-readout">-000m</span> // <span id="angle-readout">000°</span>
+        </div>
+        <div class="flex items-center gap-3 pointer-events-auto">
+            <div class="flex flex-col gap-3 items-end">
+                <button onclick="flyToStation(0)" class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#4ade80] transition-all dot-indicator" data-dot="0" title="01. Portal"></button>
+                <button onclick="flyToStation(1)" class="w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-emerald-400 transition-all dot-indicator" data-dot="1" title="02. Studio"></button>
+                <button onclick="flyToStation(2)" class="w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-emerald-400 transition-all dot-indicator" data-dot="2" title="03. Capabilities"></button>
+                <button onclick="flyToStation(3)" class="w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-emerald-400 transition-all dot-indicator" data-dot="3" title="04. Crew"></button>
+                <button onclick="flyToStation(4)" class="w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-emerald-400 transition-all dot-indicator" data-dot="4" title="05. Connect"></button>
+            </div>
+            <!-- Vertical Progress Track -->
+            <div class="w-1 h-40 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800 relative">
+                <div id="spiral-progress-bar" class="absolute top-0 left-0 w-full bg-gradient-to-b from-emerald-500 to-solarGold transition-all duration-75" style="height: 5%;"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Bottom Scroll Prompt -->
+    <div id="scroll-cue" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-2 transition-opacity duration-500">
+        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald-400/90 bg-black/60 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-sm">
+            Scroll to Descend Spiral ↓
+        </span>
+    </div>
+
+    <!-- Fixed 3D Viewport Stage -->
+    <main id="viewport-stage">
+        <div id="camera-rig">
+            <div id="spiral-world">
+
+                <!-- STATION 0: BASE LEVEL (0 deg, Y = 0) -->
+                <section class="spiral-station" data-station="0">
+                    <div class="architectural-panel rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden">
+                        <div class="absolute -top-24 -right-24 w-56 h-56 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-solarGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] uppercase tracking-widest mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Level 01 // Addis Ababa Digital Hub
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl md:text-6xl font-syne font-extrabold uppercase tracking-tight leading-[1.05] text-white">
+                            Every Digital Service <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-neonLime to-solarGold">
+                                A Phone Call Away
+                            </span>
+                        </h1>
+
+                        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-5 leading-relaxed">
+                            Welcome to <strong class="text-white">Bolale Creatives</strong>. We engineer high-velocity websites, brand identities, motion edits, and custom mural art—delivered in days without friction.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
+                            <button onclick="flyToStation(1)" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-widest transition-all shadow-lg shadow-emerald-500/20 hover:scale-105">
+                                Descend Into Studio ↓
+                            </button>
+                            <button onclick="playDialTone()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-950/90 hover:bg-zinc-900 border border-emerald-500/30 text-emerald-300 font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                Ping Hotline
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-emerald-500/15">
+                            <div>
+                                <p class="font-syne font-extrabold text-xl sm:text-2xl text-emerald-400">100%</p>
+                                <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5">Precision Craft</p>
+                            </div>
+                            <div>
+                                <p class="font-syne font-extrabold text-xl sm:text-2xl text-solarGold">2–3 Days</p>
+                                <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5">Rapid Turnaround</p>
+                            </div>
+                            <div>
+                                <p class="font-syne font-extrabold text-xl sm:text-2xl text-neonLime">24/7</p>
+                                <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5">Direct Access</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATION 1: WHO WE ARE (90 deg, Elevated Upward) -->
+                <section class="spiral-station" data-station="1">
+                    <div class="architectural-panel rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+                        <div class="flex flex-col lg:flex-row gap-8 items-center">
+                            <div class="lg:w-7/12 space-y-5">
+                                <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest block">Level 02 // Studio Identity</span>
+                                <h2 class="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-white leading-tight">
+                                    An Elite Hub of <br><span class="text-emerald-400">Creative Engineering</span>
+                                </h2>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Based in Ethiopia, Bolale Creatives bridges technical software architecture with expressive visual artistry. From scalable web platforms to hand-painted architectural murals, we help ambitious brands command attention.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-medium text-slate-200">
+                                    <div class="flex items-center gap-2.5 bg-black/40 p-2.5 rounded-xl border border-emerald-500/15">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        Zero-Delay Execution
+                                    </div>
+                                    <div class="flex items-center gap-2.5 bg-black/40 p-2.5 rounded-xl border border-emerald-500/15">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        Direct Founder Access
+                                    </div>
+                                    <div class="flex items-center gap-2.5 bg-black/40 p-2.5 rounded-xl border border-emerald-500/15">
+                                        <span class="w-2 h-2 rounded-full bg-solarGold"></span>
+                                        Bespoke Visual Systems
+                                    </div>
+                                    <div class="flex items-center gap-2.5 bg-black/40 p-2.5 rounded-xl border border-emerald-500/15">
+                                        <span class="w-2 h-2 rounded-full bg-solarGold"></span>
+                                        100% Delivery Guarantee
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:w-5/12 grid grid-cols-2 gap-3.5 w-full text-center">
+                                <div class="bg-black/50 border border-emerald-500/20 p-5 rounded-2xl">
+                                    <p class="font-syne font-extrabold text-3xl text-emerald-400">20+</p>
+                                    <p class="font-mono text-[10px] text-slate-400 uppercase mt-1">Shipped Projects</p>
+                                </div>
+                                <div class="bg-black/50 border border-emerald-500/20 p-5 rounded-2xl">
+                                    <p class="font-syne font-extrabold text-3xl text-white">2+</p>
+                                    <p class="font-mono text-[10px] text-slate-400 uppercase mt-1">Years Active</p>
+                                </div>
+                                <div class="bg-black/50 border border-emerald-500/20 p-5 rounded-2xl">
+                                    <p class="font-syne font-extrabold text-3xl text-white">6+</p>
+                                    <p class="font-mono text-[10px] text-slate-400 uppercase mt-1">Specialists</p>
+                                </div>
+                                <div class="bg-black/50 border border-emerald-500/20 p-5 rounded-2xl">
+                                    <p class="font-syne font-extrabold text-3xl text-solarGold">100%</p>
+                                    <p class="font-mono text-[10px] text-slate-400 uppercase mt-1">Client Satisfaction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATION 2: CAPABILITIES MATRIX (180 deg, Elevated Upward) -->
+                <section class="spiral-station" data-station="2">
+                    <div class="architectural-panel rounded-3xl p-7 sm:p-11">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+                            <div>
+                                <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest block">Level 03 // Core Disciplines</span>
+                                <h2 class="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-white mt-1">
+                                    What We <span class="text-emerald-400">Engineer</span>
+                                </h2>
+                            </div>
+                            <span class="font-mono text-[11px] text-slate-400">4 INTEGRATED PILLARS</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Service 1 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400/60 p-5 rounded-2xl transition-all group">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-emerald-400 font-bold">01 // WEB & APPS</span>
+                                    <svg class="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                                </div>
+                                <h3 class="font-syne font-bold text-lg text-white">Full-Stack Web Systems</h3>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">High-converting custom websites, interactive web applications, and fast cloud deployments.</p>
+                            </div>
+
+                            <!-- Service 2 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400/60 p-5 rounded-2xl transition-all group">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-solarGold font-bold">02 // BRAND & GRAPHICS</span>
+                                    <svg class="w-5 h-5 text-solarGold group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                                </div>
+                                <h3 class="font-syne font-bold text-lg text-white">Visual Identity & Print</h3>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Distinctive logos, brand guidelines, social campaign visuals, and high-impact marketing assets.</p>
+                            </div>
+
+                            <!-- Service 3 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400/60 p-5 rounded-2xl transition-all group">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-neonLime font-bold">03 // MOTION & VIDEO</span>
+                                    <svg class="w-5 h-5 text-neonLime group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </div>
+                                <h3 class="font-syne font-bold text-lg text-white">Video Editing & VFX</h3>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Dynamic commercial cuts, kinetic typography, promotional reels, and crisp motion graphics.</p>
+                            </div>
+
+                            <!-- Service 4 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400/60 p-5 rounded-2xl transition-all group">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-emerald-300 font-bold">04 // PHYSICAL ART</span>
+                                    <svg class="w-5 h-5 text-emerald-300 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                </div>
+                                <h3 class="font-syne font-bold text-lg text-white">Bespoke Mural Art</h3>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Large-scale interior and exterior wall artistry transforming commercial spaces into landmarks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATION 3: THE CREW (270 deg, Elevated Upward) -->
+                <section class="spiral-station" data-station="3">
+                    <div class="architectural-panel rounded-3xl p-7 sm:p-11">
+                        <div class="text-center mb-7">
+                            <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest block">Level 04 // The Collective</span>
+                            <h2 class="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-white mt-1">
+                                Meet <span class="text-emerald-400">Our Crew</span>
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-1">The specialists turning ideas into reality.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                            <!-- Member 1 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400 p-4 rounded-2xl text-center transition-all hover:-translate-y-1">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-sm mb-3">
+                                    KH
+                                </div>
+                                <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">Kihlot Hagerbigegn</h3>
+                                <p class="font-mono text-[10px] text-emerald-400 mt-1">Founder / CEO</p>
+                            </div>
+
+                            <!-- Member 2 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400 p-4 rounded-2xl text-center transition-all hover:-translate-y-1">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-sm mb-3">
+                                    KG
+                                </div>
+                                <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">Ketsebaot Gizachew</h3>
+                                <p class="font-mono text-[10px] text-emerald-400 mt-1">Full Stack Dev</p>
+                            </div>
+
+                            <!-- Member 3 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400 p-4 rounded-2xl text-center transition-all hover:-translate-y-1">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-sm mb-3">
+                                    GB
+                                </div>
+                                <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">Gadisa Belay</h3>
+                                <p class="font-mono text-[10px] text-emerald-400 mt-1">Graphics Designer</p>
+                            </div>
+
+                            <!-- Member 4 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400 p-4 rounded-2xl text-center transition-all hover:-translate-y-1">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-sm mb-3">
+                                    NT
+                                </div>
+                                <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">Natan Tesfaye</h3>
+                                <p class="font-mono text-[10px] text-emerald-400 mt-1">Mural Artist</p>
+                            </div>
+
+                            <!-- Member 5 -->
+                            <div class="bg-black/50 border border-emerald-500/20 hover:border-emerald-400 p-4 rounded-2xl text-center transition-all hover:-translate-y-1 col-span-2 sm:col-span-1">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-syne font-extrabold text-emerald-400 text-sm mb-3">
+                                    BB
+                                </div>
+                                <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">Bisrat Birhanu</h3>
+                                <p class="font-mono text-[10px] text-emerald-400 mt-1">Video / Motion</p>
+                            </div>
+                        </div>
+
+                        <!-- Trusted Partners Strip -->
+                        <div class="mt-7 pt-5 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-400">
+                            <span class="text-emerald-400 uppercase font-bold">Trusted By:</span>
+                            <span>Ethiopian Coffee & Tea Authority</span>
+                            <span>•</span>
+                            <span>Ethiopian ATA</span>
+                            <span>•</span>
+                            <span>Santim Pay</span>
+                            <span>•</span>
+                            <span>Kaldi's Coffee</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATION 4: APEX SUMMIT / CONTACT (360 deg, Bottom of Spiral) -->
+                <section class="spiral-station" data-station="4">
+                    <div class="architectural-panel rounded-3xl p-7 sm:p-11">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                            <div class="md:col-span-5 space-y-4">
+                                <span class="font-mono text-xs text-solarGold uppercase tracking-widest block">Level 05 // Deep Core</span>
+                                <h2 class="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-white leading-tight">
+                                    Initiate <br><span class="text-emerald-400">Your Project</span>
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Ready to build? Call us directly or send a brief to get started within hours.
+                                </p>
+
+                                <div class="space-y-2.5 pt-2 text-xs font-mono">
+                                    <a href="tel:+251973340691" class="flex items-center gap-3 p-3 rounded-xl bg-black/60 border border-emerald-500/25 hover:border-emerald-400 text-white transition-colors">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        +251 973 340 691
+                                    </a>
+                                    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-black/60 border border-emerald-500/25 hover:border-emerald-400 text-emerald-300 transition-colors">
+                                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                        Telegram: @bikiyam
+                                    </a>
+                                </div>
+
+                                <button onclick="flyToStation(0)" class="text-[11px] font-mono text-slate-400 hover:text-emerald-400 uppercase tracking-wider pt-2 inline-flex items-center gap-1.5 transition-colors">
+                                    ↑ Ascend Back to Surface
+                                </button>
+                            </div>
+
+                            <div class="md:col-span-7">
+                                <form id="spiral-contact-form" onsubmit="handleSpiralSubmit(event)" class="space-y-3.5 bg-black/40 p-5 sm:p-6 rounded-2xl border border-emerald-500/20">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                        <input type="text" required placeholder="Your Name" class="w-full bg-zinc-950/90 border border-emerald-500/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                                        <input type="text" required placeholder="Phone or Telegram" class="w-full bg-zinc-950/90 border border-emerald-500/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                                    </div>
+                                    <select class="w-full bg-zinc-950/90 border border-emerald-500/20 rounded-xl px-4 py-3 text-xs text-slate-300 focus:outline-none focus:border-emerald-400">
+                                        <option value="web">Website / Web Application</option>
+                                        <option value="graphics">Graphics & Brand Identity</option>
+                                        <option value="video">Video Editing & Motion Graphics</option>
+                                        <option value="mural">Custom Mural Art</option>
+                                    </select>
+                                    <textarea rows="3" required placeholder="Describe your vision, goals, or timeline..." class="w-full bg-zinc-950/90 border border-emerald-500/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+                                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-widest transition-all shadow-lg shadow-emerald-500/20">
+                                        Transmit Inquiry
+                                    </button>
+                                </form>
+
+                                <div id="spiral-form-success" class="hidden bg-emerald-950/50 border border-emerald-400/40 rounded-2xl p-8 text-center space-y-3">
+                                    <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto font-bold text-xl">✓</div>
+                                    <h3 class="font-syne font-bold text-lg text-white">Transmission Received</h3>
+                                    <p class="text-xs text-slate-300">Our team in Addis Ababa will call or message you shortly.</p>
+                                    <button onclick="resetSpiralForm()" class="text-xs font-mono text-emerald-400 underline pt-2">Send another message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Physical Scroll Spacer driving the upward spiral -->
+    <div id="scroll-track"></div>
+
+    <!-- Floating Quick Telegram Action -->
+    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" aria-label="Chat on Telegram" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black shadow-lg shadow-emerald-500/30 flex items-center justify-center transition-transform hover:scale-110">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.53-1.39.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.37-.49 1.02-.75 4-.17 6.67-.29 8-.35 3.82-.15 4.61-.17 5.13-.17.11 0 .37.03.54.17.14.12.18.28.2.44-.02.07-.02.14-.03.2z"/></svg>
+    </a>
+
+    <script>
+        /**
+         * BOLALE CREATIVES — 3D CYLINDRICAL SPIRAL ENGINE
+         * Maps vertical page scroll into a smooth upward helical ascent:
+         * - Angle (theta) rotates circularly around the Y axis (90 deg per station).
+         * - Elevation (Y) climbs steadily upward (verticalStep per station).
+         * - Camera sits outside the cylinder radius looking inward at the active station.
+         */
+
+        const stations = Array.from(document.querySelectorAll('.spiral-station'));
+        const spiralWorld = document.getElementById('spiral-world');
+        const cameraRig = document.getElementById('camera-rig');
+        const altitudeReadout = document.getElementById('altitude-readout');
+        const angleReadout = document.getElementById('angle-readout');
+        const progressBar = document.getElementById('spiral-progress-bar');
+        const scrollCue = document.getElementById('scroll-cue');
+        const navPills = document.querySelectorAll('.nav-pill');
+        const dotIndicators = document.querySelectorAll('.dot-indicator');
+
+        // Helical Geometry Configuration
+        const totalStations = stations.length; // 5 stations (0..4)
+        const angleStepDeg = 90;               // 90 degrees per step -> full 360° spiral ascent
+        const verticalStepPx = 680;            // Vertical upward climb between floors
+        let cylinderRadius = 920;              // Radius of the spiral tower
+
+        // Smooth inertial scroll tracking
+        let targetProgress = 0;
+        let currentProgress = 0;
+
+        // Position each station along the downward helical path in 3D CSS space
+        function layoutSpiralStations() {
+            const vw = window.innerWidth;
+            // Responsive radius so cards fit comfortably on mobile, tablet, and desktop
+            cylinderRadius = vw < 640 ? 480 : vw < 1024 ? 720 : 950;
+
+            stations.forEach((station, index) => {
+                const thetaDeg = index * angleStepDeg;
+                const thetaRad = (thetaDeg * Math.PI) / 180;
+
+                // Cylindrical coordinates: X = R * sin(theta), Z = R * cos(theta), Y = +index * step (downward in CSS 3D)
+                const x = Math.sin(thetaRad) * cylinderRadius;
+                const z = Math.cos(thetaRad) * cylinderRadius;
+                const y = index * verticalStepPx;
+
+                // Center the station on its anchor point and face outward from the spiral core
+                station.style.transform = `translate3d(${x}px, ${y}px, ${z}px) translate(-50%, -50%) rotateY(${thetaDeg}deg)`;
+            });
+
+            // Place camera rig at viewing distance outside the cylinder radius
+            const viewOffset = vw < 640 ? 520 : 760;
+            cameraRig.style.transform = `translate3d(0px, 0px, ${-(cylinderRadius + viewOffset)}px)`;
+        }
+
+        // Scroll to a specific station index smoothly
+        function flyToStation(index) {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const targetScroll = (index / (totalStations - 1)) * maxScroll;
+            window.scrollTo({
+                top: targetScroll,
+                behavior: 'smooth'
+            });
+        }
+
+        // Update HUD indicators based on active station
+        function updateHUD(progress) {
+            const activeIndex = Math.round(progress * (totalStations - 1));
+            const currentAngle = Math.round(progress * (totalStations - 1) * angleStepDeg);
+            const currentDepth = Math.round(progress * 420);
+
+            altitudeReadout.textContent = '-' + String(currentDepth).padStart(3, '0') + 'm';
+            angleReadout.textContent = String(currentAngle).padStart(3, '0') + '°';
+            progressBar.style.height = Math.max(5, progress * 100) + '%';
+
+            if (progress > 0.04) {
+                scrollCue.style.opacity = '0';
+            } else {
+                scrollCue.style.opacity = '1';
+            }
+
+            navPills.forEach((pill, i) => {
+                if (i === activeIndex) {
+                    pill.className = 'nav-pill px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-emerald-500 text-black shadow-md';
+                } else {
+                    pill.className = 'nav-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all';
+                }
+            });
+
+            dotIndicators.forEach((dot) => {
+                const dotIdx = Number(dot.getAttribute('data-dot'));
+                if (dotIdx === activeIndex) {
+                    dot.className = 'w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#4ade80] transition-all dot-indicator';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-emerald-400 transition-all dot-indicator';
+                }
+            });
+        }
+
+        // Subtle Web Audio confirmation ping
+        function playDialTone() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.26);
+            } catch (e) {}
+        }
+
+        function handleSpiralSubmit(e) {
+            e.preventDefault();
+            document.getElementById('spiral-contact-form').classList.add('hidden');
+            document.getElementById('spiral-form-success').classList.remove('hidden');
+            playDialTone();
+        }
+
+        function resetSpiralForm() {
+            document.getElementById('spiral-contact-form').reset();
+            document.getElementById('spiral-form-success').classList.add('hidden');
+            document.getElementById('spiral-contact-form').classList.remove('hidden');
+        }
+
+        // Synchronized Three.js 3D Helical Core
+        let scene, camera, renderer, helixGroup;
+
+        function initWebGLHelix() {
+            const canvas = document.getElementById('webgl-helix');
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x030805, 0.028);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
+            camera.position.set(0, 0, 26);
+
+            renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            helixGroup = new THREE.Group();
+            scene.add(helixGroup);
+
+            // Build double-helix glowing particle strands descending vertically
+            const strandCount = 2;
+            const pointsPerStrand = 260;
+            const helixRadius = 7.5;
+            const helixHeight = 68;
+
+            for (let s = 0; s < strandCount; s++) {
+                const positions = new Float32Array(pointsPerStrand * 3);
+                const phaseOffset = s * Math.PI;
+
+                for (let i = 0; i < pointsPerStrand; i++) {
+                    const t = i / pointsPerStrand;
+                    const angle = t * Math.PI * 6 + phaseOffset;
+                    const y = -(t - 0.15) * helixHeight;
+
+                    positions[i * 3] = Math.cos(angle) * helixRadius;
+                    positions[i * 3 + 1] = y;
+                    positions[i * 3 + 2] = Math.sin(angle) * helixRadius;
+                }
+
+                const geom = new THREE.BufferGeometry();
+                geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const mat = new THREE.PointsMaterial({
+                    color: s === 0 ? 0x22c55e : 0xeab308,
+                    size: 0.28,
+                    transparent: true,
+                    opacity: 0.75
+                });
+
+                const points = new THREE.Points(geom, mat);
+                helixGroup.add(points);
+
+                // Connecting continuous guide line along the spiral
+                const lineMat = new THREE.LineBasicMaterial({
+                    color: s === 0 ? 0x10b981 : 0xca8a04,
+                    transparent: true,
+                    opacity: 0.22
+                });
+                const line = new THREE.Line(geom, lineMat);
+                helixGroup.add(line);
+            }
+
+            // Ambient floating emerald dust
+            const dustCount = 300;
+            const dustPos = new Float32Array(dustCount * 3);
+            for (let i = 0; i < dustCount * 3; i += 3) {
+                dustPos[i] = (Math.random() - 0.5) * 55;
+                dustPos[i + 1] = -(Math.random() * 65 - 10);
+                dustPos[i + 2] = (Math.random() - 0.5) * 55;
+            }
+            const dustGeom = new THREE.BufferGeometry();
+            dustGeom.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+            const dustMat = new THREE.PointsMaterial({
+                color: 0x4ade80,
+                size: 0.16,
+                transparent: true,
+                opacity: 0.35
+            });
+            helixGroup.add(new THREE.Points(dustGeom, dustMat));
+        }
+
+        // Main Animation Loop: Synchronizes CSS 3D Spiral World & WebGL Helix
+        function animateSpiral() {
+            requestAnimationFrame(animateSpiral);
+
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+            // Smooth spring-like interpolation
+            currentProgress += (targetProgress - currentProgress) * 0.085;
+
+            const currentFloorFloat = currentProgress * (totalStations - 1);
+            const currentAngleDeg = currentFloorFloat * angleStepDeg;
+            const currentDescentPx = currentFloorFloat * verticalStepPx;
+
+            // Rotate world opposite to spiral angle & translate upward so camera spirals downward
+            spiralWorld.style.transform = `rotateY(${-currentAngleDeg}deg) translate3d(0px, ${-currentDescentPx}px, 0px)`;
+
+            // Fade & focus stations based on angular proximity to front-facing camera
+            stations.forEach((station, idx) => {
+                const distance = Math.abs(currentFloorFloat - idx);
+                if (distance > 1.35) {
+                    station.style.opacity = '0';
+                    station.style.pointerEvents = 'none';
+                } else {
+                    const opacity = Math.max(0, 1 - Math.pow(distance / 1.25, 2));
+                    station.style.opacity = opacity.toFixed(3);
+                    station.style.pointerEvents = distance < 0.35 ? 'auto' : 'none';
+                }
+            });
+
+            // Sync WebGL 3D Helix rotation & downward descent
+            if (helixGroup && renderer && scene && camera) {
+                helixGroup.rotation.y = (-currentAngleDeg * Math.PI) / 180;
+                helixGroup.position.y = currentProgress * 42;
+                renderer.render(scene, camera);
+            }
+
+            updateHUD(currentProgress);
+        }
+
+        window.addEventListener('resize', () => {
+            layoutSpiralStations();
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+
+        window.onload = function () {
+            layoutSpiralStations();
+            initWebGLHelix();
+            animateSpiral();
+        };
+    </script>
+</body>
+</html>

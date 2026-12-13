@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolale Creatives - Elite Digital Studio & Website Packages</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#020603',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        },
+                        brandYellow: {
+                            DEFAULT: '#eab308',
+                            glow: '#ca8a04',
+                            light: '#fef08a'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-green': '0 0 25px rgba(34, 197, 94, 0.25)',
+                        'glow-yellow': '0 0 35px rgba(234, 179, 8, 0.4)',
+                        'glow-phone': '0 0 40px rgba(34, 197, 94, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020603;
+            background-image: 
+                radial-gradient(circle at 50% 5%, #05220c 0%, #020603 45%),
+                radial-gradient(circle at 10% 35%, #011206 0%, #020603 35%),
+                radial-gradient(circle at 90% 65%, #031c0a 0%, #020603 40%),
+                radial-gradient(circle at 30% 90%, #021407 0%, #020603 45%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Pulse and shake animations for interactive phone widgets */
+        @keyframes phonePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(34, 197, 94, 0.6); }
+        }
+        .phone-pulse {
+            animation: phonePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes ringShake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-8deg); }
+            20%, 40%, 60%, 80% { transform: rotate(8deg); }
+        }
+        .ring-shake {
+            animation: ringShake 0.6s infinite ease-in-out;
+        }
+
+        /* Smooth shine animation for premium badge */
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 200%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: translateX(-100%) rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        .shine-effect:hover::after {
+            animation: shine 1.2s ease-in-out;
+        }
+        @keyframes slideLeft {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        }
+
+        /* Section-to-section smooth reveal choreography */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger helpers for grid items */
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+        .stagger-4 { transition-delay: 320ms; }
+        .stagger-5 { transition-delay: 400ms; }
+
+        @theme {
+            --animate-image-scroll: image-scroll 25s linear infinite;
+
+            @keyframes image-scroll {
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+        }
+        @keyframes image-scroll {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased relative overflow-x-hidden">
+    
+
+    
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-[#040905]/85 backdrop-blur-xl">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full text-brandGreen bg-black font-semibold">About Us</a>
+                <a href="/Web.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors">
+                    Portfolio
+                </a>
+                <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">About Us</a>
+            <a href="/Web.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm">Contact</a>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-12 gap-12 pb-24 px-12 h-screen max-w-[90vw] mx-auto">
+        <div class=" mt-24 lg:mt-64 pb-48 col-span-12 lg:col-span-5">
+            <h4 class="text-zinc-400 font-bold text-lg reveal-block stagger-2">Welcome to</h4>
+            <h2 class="text-7xl font-black mb-3 reveal-block stagger-2">BOLALE CREATIVES,</h2>
+            <h4 class="text-zinc-400 text-base pb-8 reveal-block stagger-1">where the digital works are done to their limits by habesha professionals. We are a group of youngsters professional in our own skills, teaming up to create the best ethiopian company that can handle the ethiopian demand for digital services, like website development, Video Editing, Motion designing and Graphics Designing. We look forward to penetrating the market and dominating it with the best and quality works we can provide, and level up the current ethiopian culture of low end quality works on this digital era.</h4>
+            <div class="flex gap-3">
+                <a href="/services.html" class="text-black py-3 px-8 bg-brandGreen font-extrabold text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 hover:bg-brandGreen/70 text-center reveal-block stagger-2">Explore Services</a>
+                <a href="/services.html" class="text-white py-3 px-8 bg-transparent border-white/30 border-2 font-bold text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 hover:bg-zinc-900/40 text-center reveal-block stagger-3">Website Templates</a>
+            </div>
+        </div>
+        <div class="my-auto relative col-span-7 hidden lg:block">
+            <section class="mt-8 pb-24 text-zinc-400 leading-sm text-[12px] grid grid-cols-1 gap-8 absolute right-[-75px] max-w-36 z-40">
+                <div class="py-6 px-3 bg-black/80 hover:scale-110 duration-300 delay-150 text-center animate-[slideLeft_0.7s_ease-in_forwards]">
+                    <h2 class="text-2xl font-bold text-white">5+</h2>
+                    <h5>Years of Experience</h5>
+                </div>
+                <div class="py-6 px-3 bg-black/80 hover:scale-110 duration-300 delay-150 text-center animate-[slideLeft_1s_ease-in_forwards]">
+                    <h2 class="text-2xl font-bold text-white">2+</h2>
+                    <h5>Recognition and Hard Work</h5>
+                </div>
+                <div class="py-6 px-3 bg-black/80 hover:scale-110 duration-300 delay-150 text-center animate-[slideLeft_1.3s_ease-in_forwards]">
+                    <h2 class="text-2xl font-bold text-white">20+</h2>
+                    <h5>Successful Projects</h5>
+                </div>
+                <div class="py-6 px-3 bg-black/80 hover:scale-110 duration-300 delay-150 text-center animate-[slideLeft_1.6s_ease-in_forwards]">
+                    <h2 class="text-2xl font-bold text-white">4+</h2>
+                    <h5>Permanent Employees</h5>
+                </div>
+                <div class="py-6 px-3 bg-black/80 hover:scale-110 duration-300 delay-150 text-center animate-[slideLeft_1.9s_ease-in_forwards]">
+                    <h2 class="text-2xl font-bold text-white">8+</h2>
+                    <h5>Temporary Employees</h5>
+                </div>
+            </section>
+            <img src="/assets/graphics1.jpg" class="w-full h-[80vh] object-cover p-0 pr-12 rounded-xl reveal-block stagger-2">
+        </div>
+    </div>
+
+
+
+
+    <div class="bg-black text-zinc-400 leading-sm text-lg">
+        <div class="px-12 pt-20 lg:px-56 ">
+            <h3 class="reveal-block stagger-1 text-4xl font-black text-white pb-4">What We Do</h3>
+            <h4 class="pb-4">At Bolale Creatives, we work directly with small-high business holders and managers across Ethiopia,
+                ensuring that we are providing the best quality digital works according to their own demands, surpassing their expectation. Our team is committed to
+                maintaining the highest standards of quality and durability, from start to finish. We pride
+                ourselves on
+                our time-management process, which guarantees that each and every project we work on makes it up to our
+                customers on the demanded time.
+            </h4>
+            <h4 class="pb-8">We work directly with small-high business holders and managers across Ethiopia,
+                ensuring that we are providing the best quality digital works according to their own demands, surpassing their expectation. Our team is committed to
+                maintaining the highest standards of quality and durability, from start to finish. We pride
+                ourselves on
+                our time-management process, which guarantees that each and every project we work on makes it up to our
+                customers on the demanded time.</h4>
+        </div>
+        <div class="overflow-x-hidden pb-8">
+            <div class="flex w-max gap-6 animate-[image-scroll_25s_linear_infinite] hover:[animation-play-state:paused]">
+
+                <!-- Images -->
+                <div class="reveal-block stagger-1 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/mural2.jfif" alt="Custom Mural Art" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-6">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">01 • Spatial Art</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Custom Murals Arts</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-2 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/webdesign2.jpg" alt="Modern Web Design & Engineering" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">02 • Website Development</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Responsive Websites & Apps</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-3 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/Videoeditor.png" alt="Video Editing & Motion Graphics" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">03 • Post-Production</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Video Editing & Motion Graphics</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-4 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/mural1.jfif" alt="Fine Art & Brand Visuals" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">04 • Visual Identity</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Brand Aesthetics & Illustration</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-1 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/mural2.jfif" alt="Custom Mural Art" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">01 • Spatial Art</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Custom Commercial Murals</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-2 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/webdesign2.jpg" alt="Modern Web Design & Engineering" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">02 • Web Engineering</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Responsive Websites & Apps</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-3 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/Videoeditor.png" alt="Video Editing & Motion Graphics" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">03 • Post-Production</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Video Editing & Motion Design</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-block stagger-4 group relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 w-[500px] h-[320px] sm:h-[420px]">
+                    <img src="/assets/mural1.jfif" alt="Fine Art & Brand Visuals" onerror="this.style.display='none'" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-brandGreen">04 • Visual Identity</span>
+                            <h3 class="text-lg font-bold text-white -mt-1">Brand Aesthetics & Illustration</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="ml-4 px-12 lg:px-56 mb-12">
+            <a href="/services.html" class="reveal-block stagger-2  mx-auto text-black py-4 px-8 bg-brandGreen font-extrabold text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 hover:scale-105 hover:bg-brandGreen/70 text-center">Explore Our Services</a>
+        </div>
+    </div>
+
+    
+    <section class="py-16 px-16 lg:px-48 font-normal text-zinc-300 text-sm">
+        <div class="flex lg:flex-row flex-col gap-8 lg:gap-16">
+            <div class="lg:w-[60%] p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <h2 class="text-2xl font-bold text-white">Our Mission</h2>
+                <h4>Our mission is to empower businesses, brands, and individuals by delivering 
+                    creative digital solutions that combine storytelling and technology. We aim to craft high-quality
+                     videos and websites that inspire, engage, and help our clients stand out in the competitive market.</h4>
+            </div>
+            <div class="lg:w-[60%] p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <h2 class="text-2xl font-bold text-white">Our vision</h2>
+                <h4>Our vision is to become Ethiopia’s leading creative company recognized globally for innovation, professionalism,
+                     and impact—setting new standards while helping shape the future of digital
+                      creativity across Ethiopia.</h4>
+            </div>
+            <div class="lg:w-[60%] p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <h2 class="text-2xl font-bold text-white">Our Goal</h2>
+                <h4>Our goal is to provide accessible, world-class creative services that not only meet but exceed client expectations. 
+                    We strive to build lasting relationships, grow with emerging technologies, and continually push boundaries to create
+                     meaningful results that add value to every project we take on.</h4>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <div class="px-12 lg:px-56 pt-16 lg:pt-32 pb-24 bg-black text-zinc-400 leading-sm text-lg bg-black">
+        <h2 class="text-4xl font-black text-white pb-4">Services we provide</h2>
+        <h4 class="pb-8">We offer a wide range of creative and digital solutions designed to help brands, businesses, and individuals thrive in today’s 
+            competitive world. Our video editing services transform raw footage into polished, engaging, and impactful visual stories—whether
+             it’s promotional content, social media videos, corporate presentations, or cinematic projects, we ensure every frame reflects
+              your vision and connects with your audience. On the website development side, we design and build modern, responsive, and
+               user-friendly websites tailored to your goals, blending clean aesthetics with seamless functionality to give you a strong
+                online presence. Beyond just editing and development, we bring a creative mindset to every project, offering custom solutions,
+                 innovative ideas, and professional quality that elevates your brand. Whether you need storytelling that moves people or a
+                  digital platform that grows your business, our services are crafted to deliver lasting value and measurable results.</h4>
+        <a href="/services.html" class="mx-auto text-black py-4 px-8 bg-brandGreen font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all duration-300 hover:scale-105 hover:bg-brandGreen/70 text-center">Explore Our Services</a>
+    </div>
+
+    <section class="px-12 lg:px-56 pt-16 lg:pt-32 pb-24 text-zinc-400 leading-sm text-sm lg:text-md">
+        <h1 class="text-4xl font-black text-white pb-4 pl-4 lg:pl-8"> What Makes Us UNIQUE?</h1>
+        <p class="pl-4 lg:pl-8 pb-8">The below lists are some of the qualities that makes us special in this industry.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
+            <div class="reveal-block stagger-1 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Service Quality</h3>
+                </div>
+                <p>The best service provider that will ecxeed your ecpectation of the project. We work on the standard that the world works
+                     on rather than being limited by the local standard of the projects we provide.</p>
+            </div>
+            <div class="reveal-block stagger-2 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Speed</h3>
+                </div>
+                <p>The best quality of any service you take from us is delivered to you in a qualified way on the demanded time, even before 
+                    the deadline we agreed on.</p>
+            </div>
+            <div class="reveal-block stagger-3 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Customer Service</h3>
+                </div>
+                <p>We have a great specific team that will handle the customers needs in every conversation we get on from the start to finish.</p>
+            </div>
+            <div class="reveal-block stagger-1 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Safety</h3>
+                </div>
+                <p>We ensure complete safety by protecting our customers documents and conversations privately exclusive.</p>
+            </div>
+            <div class="reveal-block stagger-2 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Trustworthiness</h3>
+                </div>
+                <p>Trustworthiness is important to us. We strongly believe in enriching the lives of all our customers.</p>
+            </div>
+            <div class="reveal-block stagger-3 p-6 bg-black/30 hover:scale-110 duration-300 delay-150">
+                <div class="flex gap-4 justify-cemter items-center h-12">
+                    <img src="/assets/diamond.png" class="w-8 h-8">
+                    <h3 class="text-2xl font-bold text-white my-auto">Expert Processing</h3>
+                </div>
+                <p> Bolale's state-of-the-art processing techniques ensure that each project is done precisely with no downsides.</p>
+            </div>
+    </section>
+
+    
+
+
+    <!------
+    <div class="px-12 pt-16 lg:px-56 lg:pt-32 pb-24 text-zinc-400 leading-sm text-md bg-black">
+        <h3 class="text-4xl font-black text-white pb-4">Our Story</h3>
+        <h4>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's 
+            standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make 
+            a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, 
+            remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing 
+            Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum. 
+            Contrary to popular belief, Lorem Ipsum is not simply random text. </h4>
+        <h4>It has roots in a piece of classical Latin literature 
+            from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, 
+            looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the 
+            word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de 
+            Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory 
+            of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a 
+            line in section 1.10.32.</h4>
+
+    </div>---->
+
+
+  
+
+
+    
+
+    <!------
+
+    <section class="footercontainer">
+        <div class="upperfooter">
+            <div class="footerbrand">
+                <img src="../assets/coffee.PNG">
+                <h2>Bolale Creatives</h2>
+                <h4>Top rated Digital Service producer in ethiopia.</h4>
+            </div>
+
+            <div class="upperrightfooter">
+                <div class="footerops ">
+                    <h2>Support</h2>
+                    <h4>Resources</h4>
+                    <h4>Pricing</h4>
+                    <h4>Blog</h4>
+                    <h4>Help</h4>
+                </div>
+
+                <div class="soialmedias ">
+                    <h2>Contact Us</h2>
+                    <div class="smlist">
+                        <div class="smeachlist">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-phone-call mt-[3px]">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                <path d="M14.05 2a9 9 0 0 1 8 7.94" />
+                                <path d="M14.05 6A5 5 0 0 1 18 10" />
+                            </svg>
+                            <h4>+251973340691</h4>
+                        </div>
+
+                        <div class="smeachlist" id="telegramtrigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-send mt-[3px]">
+                                <path d="m22 2-7 20-4-9-9-4Z" />
+                                <path d="M22 2 11 13" />
+                            </svg>
+                            <h4>Telegram</h4>
+                        </div>
+
+                        <div class="smeachlist" id="Emailtrigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-mail mt-[3px]">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <h4>Email</h4>
+                        </div>
+
+                        <div class="smeachlist" id="facebooktrigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-facebook mt-[3px]">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                            <h4>Facebook</h4>
+                        </div>
+
+                        <div class="smeachlist" id="xtrigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-twitter mt-[3px]">
+                                <path
+                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                            </svg>
+                            <h4>X / Twitter</h4>
+                        </div>
+
+                        
+
+                        <div class="smeachlist" id="linkedintrigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-linkedin mt-[3px]">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect width="4" height="12" x="2" y="9" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                            <h4>Linked in</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lowerfooter">
+            <div>
+                <h2>Brand your company with us. </span>
+                </h2>
+                <h4>Lets ship you the fabullous designs.</h4>
+                <h3> ©2024 Bolale Studios. All rights reserved.</h3>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--->
+
+
+
+
+    
+    <!-- PRECISE ETHIOPIAN DECORATED FOOTER SECTION -->
+    <footer class="w-full text-white py-12 relative bg-black">
+        <!-- Glow accents inside footer -->
+        <div class="max-w-[1600px] mx-auto px-4 grid grid-cols-2 md:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left Grid: Brand Splash & Mission -->
+            <div class="md:col-span-8 space-y-6">
+                <!-- Coffee Cup Splash Art matching Screenshot vibe -->
+                <div class="flex items-center gap-3">
+                    <div class="relative w-16 h-16 flex items-center justify-center bg-zinc-950 border border-zinc-800 rounded-2xl shadow-glow-green">
+                        <!-- Custom vector Splash Cup -->
+                        <img src="/assets/bolaleB.png" alt="" class="rounded-2xl">
+                        <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGreen opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-brandGreen"></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h4 class="text-[15px] lg:text-xl font-black text-white tracking-widest uppercase leading-none">Bolale <br> <span class="text-[15px] lg:text-[20px] font-black uppercase text-brandGreen tracking-widest">Creatives</span></h4>
+                    </div>
+                </div>
+
+                <!-- Verbatim Paragraph from Screenshot 2026-07-14 061821.png -->
+                <div>
+                    <p class="text-sm text-slate-400 font-bold">
+                        Top rated Digital Service provider in ethiopia.
+                    </p>
+                    <p class="text-sm text-slate-400 font-light hidden lg:block">
+                        Brand your company with us.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Middle Grid: Contact Us columns -->
+            <div class="md:col-span-2">
+                <h4 class="text-md font-extrabold text-white tracking-widest uppercase pb-2">
+                    Contact Us
+                </h4>
+                <ul class="gap-1.5 text-sm font-semibold text-slate-300">
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- Phone Icon -->
+                        <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                        <a href="tel:+251973340691" class="font-bold tracking-wider text-slate-200 hover:text-brandGreen">+251973340691</a>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- Telegram Icon -->
+                        <svg class="w-4 h-4 text-[#229ED9] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.53-1.39.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.37-.49 1.02-.75 4-.17 6.67-.29 8-.35 3.82-.15 4.61-.17 5.13-.17.11 0 .37.03.54.17.14.12.18.28.2.44-.02.07-.02.14-.03.2z"/>
+                        </svg>
+                        <span class="cursor-pointer">Telegram</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- Email Icon -->
+                        <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="cursor-pointer">Email</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- Facebook Icon -->
+                        <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                        </svg>
+                        <span class="cursor-pointer">Facebook</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- X/Twitter Icon -->
+                        <svg class="w-4 h-4 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span class="cursor-pointer">X / Twitter</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-brandGreen transition-colors">
+                        <!-- Linkedin Icon -->
+                        <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        <span class="cursor-pointer">Linked in</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Grid: Support / Legal columns -->
+            <div class="md:col-span-2 hidden lg:block">
+                <h4 class="text-md font-extrabold text-white tracking-widest uppercase pb-2">
+                    Support
+                </h4>
+                <div class="text-sm font-semibold text-slate-400 flex flex-col gap-1">
+                    <a class="hover:text-brandGreen transition-colors cursor-pointer">Resources</a>
+                    <a href="/Prices.html" class="hover:text-brandGreen transition-colors cursor-pointer">Pricing</a>
+                    <a class="hover:text-brandGreen transition-colors cursor-pointer">Blog</a>
+                    <a class="hover:text-brandGreen transition-colors cursor-pointer">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    
+    <!-- Floating Interactive WhatsApp Feature Demo Anchor (To mimic "WhatsApp Button" feature listed) -->
+    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 p-4 bg-brandGreen hover:bg-emerald-500 text-black rounded-full shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group" aria-label="Contact support on WhatsApp">
+        <img src="/assets/telegram.png" class="w-6 h-6 pr-0.5">
+        <span class="absolute right-14 bg-zinc-950 border border-zinc-800 text-white font-bold text-xs py-1.5 px-3 rounded-xl opacity-0 translate-x-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap">
+            Find Us On Telegram
+        </span>
+    </a>
+
+    <!-- Footer Copyright Branding (matching minimalist design) -->
+    <footer class="w-full text-center py-6 text-xs text-slate-500 border-t border-zinc-900/60 pt-6 bg-black">
+        <p>&copy; 2026 Bolale Creatives Studio. All rights reserved.</p>
+    </footer>
+    
+
+
+
+
+
+
+
+    <script>
+        // 1. Mobile Navigation Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // 2. Smooth Scroll Reveal Observer (choreographed entrance)
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.reveal-block').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+    </script>
+
+
+
+</body>
+</html>

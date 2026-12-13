@@ -1,459 +1,995 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Bolale Creatives | Official Site</title>
-    <link rel="icon" href="../assets/coffee-holded.jpg">
-    <link rel="stylesheet" href="./styles/HomePage/Home.css">
-    <link rel="stylesheet" href="./styles/HomePage/HeroSection/herosection.css">
-    <link rel="stylesheet" href="./styles/HomePage/AboutSection/aboutsection.css">
-    <link rel="stylesheet" href="./styles/HomePage/ProductsSection/productssection.css">
-    <link rel="stylesheet" href="./styles/HomePage/CeoSection/ceosection.css">
-    <link rel="stylesheet" href="./styles/HomePage/TestimonialsSection/testimonialsection.css">
-    <link rel="stylesheet" href="./styles/HomePage/TrustedbySection/trustedby.css">
-    <link rel="stylesheet" href="./styles/Common/fotter.css">
-    <link rel="stylesheet" href="./styles/Common/Nav.css">
-    <link rel="stylesheet" href="./styles/responsiveness.css">
-    <link rel="icon" href="single_coffee.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolale Creatives — Digital Studio & Design</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans & Inter Fonts for a sharp, bespoke studio feel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=SUSE:wght@100..800&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#040905',
+                        brandSurface: '#09110b',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        },
+                        brandPink: '#c517d1',
+                        brandYellow: {
+                            DEFAULT: '#eab308',
+                            glow: '#ca8a04',
+                            light: '#fef08a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --bg-primary: #040905;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+        }
 
-<body style="background: black;">
-    <section class="head">
-        <nav>
-            <div class="headprof">
-                    <img src="/assets/BolaleB.png" alt="Logo">
-                <h1> BOLALE CREATIVES</h1>
+        body {
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle organic film grain overlay to keep the dark background tactile & human */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Custom smooth scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #22c55e, #eab308);
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Section-to-section smooth reveal choreography */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger helpers for grid items */
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+        .stagger-4 { transition-delay: 320ms; }
+        .stagger-5 { transition-delay: 400ms; }
+
+        /* Organic ambient spotlight behind sections */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(21, 128, 61, 0.16) 0%, rgba(4, 9, 5, 0) 70%);
+        }
+
+        /* Seamless gradient bridge between dark sections */
+        .section-bridge-top {
+            background: linear-gradient(to bottom, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+        .section-bridge-bottom {
+            background: linear-gradient(to top, rgba(4, 9, 5, 0) 0%, #070e09 100%);
+        }
+
+        /* Subtle interactive pulse for live indicator */
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.92); }
+        }
+        .live-dot {
+            animation: softPulse 2.4s infinite ease-in-out;
+        }
+
+        /* Clean custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040905;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #18271c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased noise-bg">
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Ambient Top Gradient & Optional Subtle Texture Image -->
+    <div class="fixed inset-0 pointer-events-none z-[-2] ambient-glow"></div>
+    <img src="/assets/bg.jpg" alt="" onerror="this.style.display='none'" class="fixed inset-0 w-full h-full object-cover z-[-3] blur-3xl opacity-15 pointer-events-none">
+
+    <!-- NAVIGATION BAR -->
+        <header id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+            
+            <!-- Brand Identity -->
+            <a href="/index.html" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-black/70 overflow-hidden flex items-center justify-center">
+                    <img src="/assets/bolaleB.png" alt="Bolale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-lg">B</span>
+                </div>
+                <div>
+                    <span class="text-base lg:text-lg font-extrabold tracking-wide text-white leading-none block">BOLALE</span>
+                    <span class="text-[10px] lg:text-[11px] font-semibold text-emerald-100/50 block tracking-[0.22em] uppercase mt-0.5">CREATIVES</span>
+                </div>
+            </a>
+
+            <!-- Desktop Pill Navigation (Hover background strictly black) -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-emerald-50/75 bg-black/80 backdrop-blur-md rounded-full p-1.5 shadow-xl">
+                <a href="/index.html" class="px-4 py-2 rounded-full text-brandGreen bg-black font-semibold">Home</a>
+                <a href="/about.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">About Us</a>
+                <a href="/web.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Websites</a>
+                <a href="/services.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Services</a>
+                <a href="/Prices.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Pricing</a>
+                <a href="/Contact.html" class="px-4 py-2 rounded-full hover:bg-black transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="/portfolio.html" class="bg-brandGreen/15 hover:bg-black text-brandGreen font-semibold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors duration-200">
+                    Portfolio
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-black/70 hover:bg-black text-emerald-50/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
             </div>
-            <div class="head-links">
-                <ul id="menu-links">
-                    <a href="./index.html" style="border-bottom: solid 2px white ;">HOME</a>
-                    <a href="./src/products.html">SERVICES</a>
-                    <a href="./src/portfolio.html">RECENT-WORKS</a>
-                    <a href="./src/about.html">ABOUT</a>
-                    <a href="./src/contactus.html">CONTACT</a>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#040905]/95 backdrop-blur-xl px-6 py-5 space-y-2">
+            <a href="/index.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Home</a>
+            <a href="/about.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">About Us</a>
+            <a href="/web.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Websites</a>
+            <a href="/services.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Services</a>
+            <a href="/Prices.html" class="block py-2.5 px-4 rounded-xl bg-black text-brandGreen font-semibold text-sm">Pricing</a>
+            <a href="/Contact.html" class="block py-2.5 px-4 rounded-xl text-emerald-50/80 hover:bg-black text-sm transition-colors">Contact Us</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative max-w-[95vw] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-32 lg:pt-16 lg:pb-40 h-screen flex items-center hidden lg:block">
+            <!-- Subtle Background Accent -->
+            <div class="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-brandGreen/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Core Copy & Key Guarantees (7 Cols) -->
+                <div class="lg:col-span-6 space-y-4 text-center lg:text-left mt-auto">
+
+                    <!-- Main Headline -->
+                    <h1 class="reveal-block stagger-1 text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-extrabold uppercase tracking-tight leading-[1.06] text-white">
+                        Every Digital Service <br class="hidden sm:block">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGreen via-white to-brandGreen">
+                            A Phone Call Away
+                        </span> <br class="hidden sm:block">
+                        From You.
+                    </h1>
+
+                    <!-- Refined Description -->
+                    <p class="reveal-block text-sm sm:text-base text-zinc-300 font-normal max-w-2xl lg:mx-0 leading-none">
+                        Welcome to <strong class="text-white font-semibold">Bolale Creatives</strong>. We craft high-performance websites, web applications, graphic design, video editing, and custom mural art.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="reveal-block stagger-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                        <a href="/services.html" class="w-full sm:w-auto px-7 py-3.5 bg-brandGreen hover:bg-emerald-400 text-black font-bold text-sm tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg shadow-brandGreen/15">
+                            Explore Services
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-7 py-3.5 bg-zinc hover:bg-zinc-300/10 text-zinc-200 border border-white/10 font-semibold text-sm tracking-wide rounded-xl transition-all duration-200 text-center">
+                            Know About Us
+                        </a>
+                    </div>
+
+                    <!-- Clean Metric Strip -->
+                    <div class="reveal-block stagger-4 grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-xl text-left pb-10">
+                        <div>
+                            <p class="text-white text-xl font-extrabold font-display">100%</p>
+                            <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider mt-0.5">Quality Work</p>
+                        </div>
+                        <div>
+                            <p class="text-white text-xl font-extrabold font-display">2–3 Days</p>
+                            <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider mt-0.5">Fast Turnaround</p>
+                        </div>
+                        <div>
+                            <p class="text-white text-xl font-extrabold font-display">24/7</p>
+                            <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider mt-0.5">Direct Support</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div id="hero-image"
+                    class="reveal-block stagger-1 group relative w-full h-[80vh]
+                        lg:col-span-6 rounded-3xl overflow-hidden
+                        cursor-crosshair">
+
+                    <img src="/assets/graphic.jpg"
+                        class="hero-img w-full h-full object-cover
+                            transition-transform duration-1000
+                            ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        alt="">
+
+                    <!-- Cinematic overlay -->
+                    <div class="absolute inset-0 pointer-events-none
+                                bg-gradient-to-tr from-black/40 via-transparent to-white/10
+                                opacity-30 group-hover:opacity-100
+                                transition-opacity duration-700"></div>
+
+                    <!-- Light sweep -->
+                    <div class="absolute inset-0 pointer-events-none
+                                -translate-x-[150%] skew-x-[-20deg]
+                                bg-gradient-to-r from-transparent
+                                via-white/20 to-transparent
+                                group-hover:translate-x-[150%]
+                                transition-transform duration-[1200ms] ease-in-out">
+                    </div>
+
+                    <!-- Corner marker -->
+                    <div class="absolute top-6 right-6 w-12 h-12
+                                rounded-full border border-white/50
+                                backdrop-blur-md flex items-center justify-center
+                                text-white text-xl
+                                opacity-0 scale-50 rotate-[-45deg]
+                                group-hover:opacity-100 group-hover:scale-100
+                                group-hover:rotate-0
+                                transition-all duration-500">
+                        ↗
+                    </div>
+                </div>
+                
+
+            </div>
+        </section>
+
+
+        <section id="hero-mobile"
+            class="block lg:hidden relative w-full h-screen px-5 sm:px-8 pt-12 sm:pt-10 pb-4 overflow-hidden">
+
+            <div class="absolute top-40 -left-24 w-64 h-64 sm:w-80 sm:h-80
+                bg-brandGreen/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col gap-8 sm:gap-10">
+
+                <div class="text-center space-y-5">
+                    <h1 class="reveal-block stagger-1 text-[2.65rem] sm:text-6xl
+                        leading-[1.04] font-extrabold uppercase tracking-tight text-white">
+                        Every Digital Service
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brandGreen via-white to-brandGreen">
+                            A Phone Call Away
+                        </span>
+                        From You.
+                    </h1>
+
+                    <p class="reveal-block text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl mx-auto">
+                        Welcome to <strong class="text-white font-semibold">
+                            Bolale Creatives</strong>. We craft high-performance
+                        websites, web applications, graphic design,
+                        video editing, and custom mural art.
+                    </p>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="reveal-block stagger-3 flex flex-col min-[420px]:flex-row items-center justify-center gap-3 pt-2">
+
+                        <a href="/services.html"
+                            class="w-full min-[420px]:w-auto px-7 py-2.5 bg-brandGreen text-black font-bold text-sm tracking-wide
+                            rounded-xl flex items-center justify-center shadow-lg shadow-brandGreen/15 transition-all duration-300 hover:bg-emerald-400 active:scale-95">
+
+                            Explore Services
+                        </a>
+
+                        <a href="#about"
+                            class="w-full min-[420px]:w-auto px-7 py-2.5 bg-zinc-900/20 text-zinc-200 border border-white/10 font-semibold text-sm tracking-wide
+                            rounded-xl text-center transition-all duration-300 hover:bg-zinc-800 active:scale-95">
+                            Know About Us
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- CINEMATIC HERO IMAGE -->
+                <div id="hero-image-mobile"
+                    class="reveal-block stagger-1 group relative
+                    w-full h-[38vh] min-h-[260px] max-h-[420px]
+                    sm:h-[48vh] sm:max-h-[480px]
+                    rounded-3xl overflow-hidden">
+
+                    <img src="/assets/graphic.jpg"
+                        class="hero-mobile-img w-full h-full object-cover
+                        transition-transform duration-1000
+                        ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        alt="Bolale Creatives">
+
+                    <!-- Cinematic Overlay -->
+                    <div class="absolute inset-0 pointer-events-none
+                        bg-gradient-to-tr from-black/50 via-transparent to-white/10
+                        opacity-50 transition-opacity duration-700
+                        group-active:opacity-100"></div>
+
+                    <!-- Light Sweep -->
+                    <div class="absolute inset-0 pointer-events-none
+                        -translate-x-[150%] skew-x-[-20deg]
+                        bg-gradient-to-r from-transparent
+                        via-white/20 to-transparent
+                        group-active:translate-x-[150%]
+                        transition-transform duration-[1200ms] ease-in-out">
+                    </div>
+
+                    <!-- Corner Indicator -->
+                    <div class="absolute top-4 right-4
+                        w-10 h-10 rounded-full
+                        border border-white/50 backdrop-blur-md
+                        flex items-center justify-center
+                        text-white text-xl">
+                        ↗
+                    </div>
+
+                    <!-- Image Label -->
+                    <div class="absolute bottom-5 left-5
+                        flex items-center gap-3 text-white">
+
+                        <span class="w-7 h-px bg-brandGreen"></span>
+
+                        <span class="text-[10px] font-semibold
+                            tracking-[0.3em] uppercase">
+                            Creatives
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- METRICS -->
+                <div class="reveal-block stagger-4
+                    grid grid-cols-3 gap-2 sm:gap-5
+                    pt-5 border-t border-white/10">
+
+                    <div class="text-left">
+                        <p class="text-white text-xl sm:text-2xl
+                            font-extrabold font-display">
+                            100%
+                        </p>
+                        <p class="text-zinc-400 text-[9px] sm:text-xs
+                            font-medium uppercase tracking-wider mt-1">
+                            Quality Work
+                        </p>
+                    </div>
+
+                    <div class="text-left">
+                        <p class="text-white text-lg sm:text-2xl
+                            font-extrabold font-display whitespace-nowrap">
+                            2–3 Days
+                        </p>
+                        <p class="text-zinc-400 text-[9px] sm:text-xs
+                            font-medium uppercase tracking-wider mt-1">
+                            Fast Turnaround
+                        </p>
+                    </div>
+
+                    <div class="text-left">
+                        <p class="text-white text-xl sm:text-2xl
+                            font-extrabold font-display">
+                            24/7
+                        </p>
+                        <p class="text-zinc-400 text-[9px] sm:text-xs
+                            font-medium uppercase tracking-wider mt-1">
+                            Direct Support
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- SMOOTH TRANSITION BRIDGE INTO ABOUT SECTION -->
+        <div class="h-16 w-full section-bridge-top"></div>
+
+        <!-- ABOUT US SECTION -->
+        <section id="about" class="relative w-full bg-[#070e09] py-20 lg:py-28 border-y border-white/[0.06]">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left Visual Column (5 Cols) -->
+                    <div class="lg:col-span-5 reveal-block">
+                        <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 aspect-[4/5] max-h-[620px] w-full mx-auto shadow-2xl group">
+                            <img src="/assets/aristotle.jfif" alt="Bolale Creatives Studio Artistry" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700">
+                            <!-- Clean fallback if local image is unavailable -->
+                            <div class="hidden w-full h-full flex-col justify-between p-8 bg-gradient-to-br from-zinc-900 via-[#0a180d] to-black">
+                                <span class="text-xs font-mono uppercase tracking-widest text-brandGreen">Addis Ababa • Est. 2024</span>
+                                <div>
+                                    <p class="text-3xl font-display font-extrabold text-white leading-tight">Craftsmanship meets digital velocity.</p>
+                                    <p class="text-sm text-zinc-400 mt-3">Web engineering, visual design, motion, and physical mural art under one roof.</p>
+                                </div>
+                            </div>
+                            <!-- Subtle bottom caption bar -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6">
+                                <p class="text-xs font-semibold uppercase tracking-widest text-brandGreen">Addis Ababa, Ethiopia</p>
+                                <p class="text-sm text-zinc-200 mt-0.5">Blending technical precision with traditional & digital art.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content Column (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-8 reveal-block stagger-1">
+                        <div>
+                            <span class="text-brandGreen text-xs font-bold uppercase tracking-[0.2em] block mb-2">
+                                Who Are We?
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
+                                An Elite Studio Of <br>
+                                <span class="text-brandGreen">Digital & Visual Services</span>
+                            </h2>
+                        </div>
+
+                        <p class="text-zinc-300 text-base leading-relaxed">
+                            Bolale Creatives is a high-velocity creative and development hub based in Addis Ababa, Ethiopia. We are a dedicated team crafting digital experiences and visual solutions that help brands, businesses, and individuals stand out in an ever-evolving market.
+                        </p>
+
+                        <!-- Two-Column Structured Narrative (What We Do & Why Choose Us) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-5 rounded-lg bg-black/80 border border-white/[0.07]">
+                                <h3 class="text-white text-base font-bold mb-2">What We Do</h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    We specialize in website development, graphic design, video editing, motion graphics, and mural arts—turning raw ideas into impactful digital and physical experiences.
+                                </p>
+                            </div>
+
+                            <div class="p-5 rounded-lg bg-black/80 border border-white/[0.07]">
+                                <h3 class="text-white text-base font-bold mb-2">Why Choose Us</h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Every business deserves a strong digital presence without bloated costs or delays. We deliver fast, affordable, and reliable solutions tailored directly to your goals.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Clean 2x2 Checklist -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm font-medium text-zinc-200 pt-1">
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Quality and speed</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Fast, reliable project turnaround</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Transparent, Direct communication</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Tailored to your exact vision</span>
+                            </div>
+                        </div>
+
+                        <!-- Studio Metrics Row -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                            <div>
+                                <p class="text-3xl sm:text-4xl font-extrabold text-brandGreen font-display">20+</p>
+                                <p class="text-xs text-zinc-400 font-semibold uppercase tracking-wider mt-1">Projects Done</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl sm:text-4xl font-extrabold text-white font-display">2+</p>
+                                <p class="text-xs text-zinc-400 font-semibold uppercase tracking-wider mt-1">Years Experience</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl sm:text-4xl font-extrabold text-white font-display">6+</p>
+                                <p class="text-xs text-zinc-400 font-semibold uppercase tracking-wider mt-1">Team Members</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl sm:text-4xl font-extrabold text-brandYellow font-display">100%</p>
+                                <p class="text-xs text-zinc-400 font-semibold uppercase tracking-wider mt-1">On-Time Delivery</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SMOOTH TRANSITION BRIDGE OUT OF ABOUT SECTION -->
+        <div class="h-16 w-full section-bridge-bottom"></div>
+
+        <!-- TEAM SECTION -->
+        <section id="team" class="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-20 lg:py-28">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-block">
+                <span class="text-brandGreen text-xs font-bold uppercase tracking-[0.2em] block mb-2">
+                    The People Behind The Work
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase text-white">
+                    Meet <span class="text-brandGreen">Our Team</span>
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-3">
+                    Designers, developers, editors, and artists working together to bring your projects to life.
+                </p>
+            </div>
+
+            <!-- Responsive 5-Member Grid -->
+            <div class="grid grid-cols-3 lg:grid-cols-5 gap-6">
+                
+                <!-- Member 1 -->
+                <div class="reveal-block stagger-1 group flex flex-col items-center">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10 transition-all duration-300 bg-zinc-900 shadow-lg">
+                        <img src="/assets/Profile.jpg" alt="Kihlot Hagerbigegn" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="hidden w-full h-full items-center justify-center bg-zinc-900 text-zinc-400 font-display font-bold text-2xl">KH</div>
+                    </div>
+                    <div class="w-full -mt-5 z-10 bg-[#0b170e] group-hover:bg-[#0f2214] border border-white/10 group-hover:border-brandGreen/40 rounded-2xl rounded-bl-none px-4 py-3.5 text-center transition-colors duration-300 shadow-xl">
+                        <h3 class="text-white font-bold text-sm sm:text-base leading-snug">Kihlot Hagerbigegn</h3>
+                        <p class="text-brandGreen text-xs font-medium mt-0.5">Founder / CEO</p>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="reveal-block stagger-2 group flex flex-col items-center">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10 transition-all duration-300 bg-zinc-900 shadow-lg">
+                        <img src="/assets/Profile.jpg" alt="Ketsebaot Gizachew" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="hidden w-full h-full items-center justify-center bg-zinc-900 text-zinc-400 font-display font-bold text-2xl">KG</div>
+                    </div>
+                    <div class="w-full -mt-5 z-10 bg-[#0b170e] group-hover:bg-[#0f2214] border border-white/10 group-hover:border-brandGreen/40 rounded-2xl rounded-bl-none px-4 py-3.5 text-center transition-colors duration-300 shadow-xl">
+                        <h3 class="text-white font-bold text-sm sm:text-base leading-snug">Ketsebaot Gizachew</h3>
+                        <p class="text-brandGreen text-xs font-medium mt-0.5">Full Stack Developer</p>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="reveal-block stagger-3 group flex flex-col items-center">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10 transition-all duration-300 bg-zinc-900 shadow-lg">
+                        <img src="/assets/Profile.jpg" alt="Gadisa Belay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="hidden w-full h-full items-center justify-center bg-zinc-900 text-zinc-400 font-display font-bold text-2xl">GB</div>
+                    </div>
+                    <div class="w-full -mt-5 z-10 bg-[#0b170e] group-hover:bg-[#0f2214] border border-white/10 group-hover:border-brandGreen/40 rounded-2xl rounded-bl-none px-4 py-3.5 text-center transition-colors duration-300 shadow-xl">
+                        <h3 class="text-white font-bold text-sm sm:text-base leading-snug">Gadisa Belay</h3>
+                        <p class="text-brandGreen text-xs font-medium mt-0.5">Graphics Designer</p>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="reveal-block stagger-4 group flex flex-col items-center">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10  transition-all duration-300 bg-zinc-900 shadow-lg">
+                        <img src="/assets/Profile.jpg" alt="Natan Tesfaye" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="hidden w-full h-full items-center justify-center bg-zinc-900 text-zinc-400 font-display font-bold text-2xl">NT</div>
+                    </div>
+                    <div class="w-full -mt-5 z-10 bg-[#0b170e] group-hover:bg-[#0f2214] border border-white/10 group-hover:border-brandGreen/40 rounded-2xl rounded-bl-none px-4 py-3.5 text-center transition-colors duration-300 shadow-xl">
+                        <h3 class="text-white font-bold text-sm sm:text-base leading-snug">Natan Tesfaye</h3>
+                        <p class="text-brandGreen text-xs font-medium mt-0.5">Mural Artist & Designer</p>
+                    </div>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="reveal-block stagger-5 group flex flex-col items-center sm:col-span-2 md:col-span-1">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10 transition-all duration-300 bg-zinc-900 shadow-lg">
+                        <img src="/assets/Profile.jpg" alt="Bisrat Birhanu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="hidden w-full h-full items-center justify-center bg-zinc-900 text-zinc-400 font-display font-bold text-2xl">BB</div>
+                    </div>
+                    <div class="w-full -mt-5 z-10 bg-[#0b170e] group-hover:bg-[#0f2214] border border-white/10 group-hover:border-brandGreen/40 rounded-2xl rounded-bl-none px-4 py-3.5 text-center transition-colors duration-300 shadow-xl">
+                        <h3 class="text-white font-bold text-sm sm:text-base leading-snug">Bisrat Birhanu</h3>
+                        <p class="text-brandGreen text-xs font-medium mt-0.5">Video & Motion Editor</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TRUSTED BY & PARTNERSHIP STRIP (Fixed high-contrast dark theme) -->
+        <section class="w-full bg-black/75 border-y border-white/[0.08] py-12 reveal-block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col xl:flex-row items-center justify-between gap-10">
+                
+                <!-- Left Side: Trusted By -->
+                <div class="flex flex-col items-center gap-4">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 text-center">Trusted By</p>
+                    <div class="flex items-center gap-4 sm:gap-5 flex-wrap justify-center">
+                        
+                        <!-- Badge 1: Ethiopian Coffee Ceremony -->
+                        <div class="flex items-center gap-2.5 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <img src="/assets/GDH.png" class="w-12 h-12">
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-white leading-tight">GDH Trading</p>
+                                <p class="text-[8px] font-semibold text-zinc-400 uppercase tracking-wider">Machineries & Maintainance</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge 2: Ethiopian Coffee & Tea Authority -->
+                        <div class="flex items-center gap-2.5 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="#eab308" stroke-width="2"/>
+                                <path d="M32 14C21 14 19 24 19 32C19 41 23 50 32 50" stroke="#eab308" stroke-width="2" stroke-dasharray="2 2"/>
+                                <path d="M32 16C36 16 44 22 40 32C36 42 32 44 32 48" stroke="#22c55e" stroke-width="2"/>
+                                <circle cx="36" cy="24" r="2.5" fill="#eab308"/>
+                                <circle cx="40" cy="30" r="2.5" fill="#eab308"/>
+                                <circle cx="34" cy="38" r="2.5" fill="#eab308"/>
+                            </svg>
+                            <div class="text-[9px] font-bold leading-tight text-amber-400 uppercase">
+                                Eshet<br>
+                                <span class="text-zinc-400 font-semibold text-[8px] block">Coffee Export</span>
+                            </div>
+                        </div>
+
+                        <!-- Badge 3: Ethiopian ATA -->
+                        <div class="flex items-center gap-2 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <div class="text-left">
+                                <p class="text-xs font-extrabold tracking-tight text-brandPink">J's Collection</p>
+                                <p class="text-[8px] font-medium text-zinc-400 uppercase leading-tight">Beauty and Cosmetics Distributor</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge 4: Ethiopian Coffee Exporters Association -->
+                        <div class="flex items-center gap-2.5 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="28" fill="#052e16" stroke="#eab308" stroke-width="1.5"/>
+                                <ellipse cx="32" cy="32" rx="6" ry="14" fill="#eab308"/>
+                                <line x1="32" y1="18" x2="32" y2="46" stroke="#052e16" stroke-width="2"/>
+                                <path d="M16 32C16 26 24 22 24 22" stroke="#bbf7d0" stroke-width="1.5"/>
+                                <path d="M48 32C48 26 40 22 40 22" stroke="#bbf7d0" stroke-width="1.5"/>
+                            </svg>
+                            <div class="text-[9px] font-bold uppercase text-emerald-300 leading-tight">
+                                BikiBuy<br>E-Commerce Platform
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Side: In Partnership With -->
+                <div class="flex flex-col items-center gap-4">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">In Partnership With</p>
+                    <div class="flex items-center gap-4 sm:gap-5 flex-wrap justify-center">
+
+                        <!-- Partner 1: Kaki's Coffee -->
+                        <div class="flex items-center gap-2.5 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <img src="/assets/bchrologo.png" class="h-10">
+                            <div class="text-[9px] font-bold leading-tight uppercase text-zinc-200">
+                                <p class="text-xs font-extrabold tracking-tight text-brandGreen">Bchro</p>
+                                <span>Arts</span>
+                            </div>
+                        </div>
+
+                        <!-- Partner 2: Santim Pay -->
+                        <div class="flex items-center gap-2.5 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <img src="/assets/knee.png" class="w-12 h-12 rounded-full">
+                            <div>
+                                <p class="text-xs font-extrabold uppercase text-brandYellow tracking-tight leading-none">Sovereignity</p>
+                                <p class="text-[8px] font-bold uppercase text-zinc-400 tracking-wider">Business Consulting</p>
+                            </div>
+                        </div>
+
+                        <!-- Partner 3: Papi's Coffee -->
+                        <div class="flex items-center gap-3 bg-black/90 px-3.5 py-2.5 rounded-xl transition-colors h-[56px]">
+                            <img src="/assets/AwazeLogo0.2.png" class="h-7">
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-white leading-tight">Awaze</p>
+                                <p class="text-[8px] font-semibold text-zinc-400 uppercase tracking-wider">Digitals</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-white pt-16 pb-8 bg-black">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 items-start pb-12 border-b border-white/10">
+            
+            <!-- Brand Info (6 Cols) -->
+            <div class="lg:col-span-6 space-y-5">
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-14 h-14 flex items-center justify-center bg-zinc-900 border border-white/15 rounded-2xl">
+                        <img src="/assets/bolaleB.png" alt="Bolale Creatives" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-2xl">
+                        <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-brandGreen text-xl">B</span>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGreen opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brandGreen"></span>
+                        </span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-extrabold text-white tracking-widest uppercase leading-none">
+                            Bolale <span class="block text-brandGreen mt-1">Creatives</span>
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="max-w-md space-y-1.5">
+                    <p class="text-sm text-zinc-200 font-semibold">
+                        Top-rated Digital & Creative Service Provider in Ethiopia.
+                    </p>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Build your digital presence and brand identity with speed, precision, and craft.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Channels (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-zinc-400 tracking-[0.2em] uppercase mb-3">
+                    Contact Us
+                </h4>
+                <ul class="text-sm font-medium text-zinc-300">
+                    <li>
+                        <a href="tel:+251973340691" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>+251 973 340 691</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-[#229ED9] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.53-1.39.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.37-.49 1.02-.75 4-.17 6.67-.29 8-.35 3.82-.15 4.61-.17 5.13-.17.11 0 .37.03.54.17.14.12.18.28.2.44-.02.07-.02.14-.03.2z"/>
+                            </svg>
+                            <span>Telegram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@bolalecreatives.com" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Email Us</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                            </svg>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-zinc-200 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>X / Twitter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="inline-flex items-center gap-3 hover:text-brandGreen transition-colors">
+                            <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="menuicon icon-tabler icons-tabler-outline icon-tabler-menu-deep">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M4 6h16" />
-                <path d="M7 12h13" />
-                <path d="M10 18h10" />
-            </svg>
-        </nav>
-    </section>
 
-    <section class="enhancements">
-        <div class="circlee">
-        </div>
-    </section>
-    <div class="hiyaye"></div>
-    <div class="hiyaye81"></div>
-    <div class="hiyaye82"></div>
-    <div class="hiyaye83"></div>
-    <div class="hiyaye84"></div>
-    <div class="hiyaye85"></div>
-    <section class="header">
-        <section class="headercontainer">
-            <h3>Every Digital Service a phone call away from you.</h3>
-            <h1>EVERY DIGITAL SERVICE A PHONE CALL AWAY FROM YOU.</h1>
-            <h3 style="margin-bottom: 30px; width: 80%;">Let’s provide you with the best Digital services made by habesha professionals.</h3>
-            <div>
-                <a href="./src/about.html" class="explore"
-                    style="font-family: Onest, sans-serif !important; font-weight: 600;">Explore more
-                </a>
-                <a href="./src/contactus.html" class="getinotuch"
-                    style="font-family: Onest, sans-serif !important; font-weight: 600;">Get in
-                    Touch
-                </a>
-            </div>
-
-        </section>
-        <section class="headerimgcontainer">
-            <img src="./assets/coffee.PNG" alt="">
-        </section>
-        
-    </section>
-
-    <section class="about">
-        <img src="./assets/digitalaristotle.jfif">
-        <section class="aboutcontainer">
-            <h1>About Us</h1>
-            <h3>We are a forward-thinking creative company based in Ethiopia, dedicated to crafting powerful digital experiences that help brands, businesses, and individuals stand out in an ever-evolving world. Specializing in video editing and website development, we merge creativity with technical expertise to deliver work that inspires, connects, and leaves a lasting impact. From transforming raw footage into cinematic stories that capture emotions, to building sleek, functional, and user-friendly websites that elevate online presence, we are passionate about bringing visions to life with precision and artistry.</h3>
-            <h3 style="opacity: 0;"> . </h3>
-            <a href="./src/about.html">Explore description</a>
-        </section>
-    </section>
-
-    <section class="products">
-        <section class="prodcontainer">
-            <h1>Our Services</h1>
-            <h3>Let’s provide you with the best Digital services made by habesha professionals.</h3>
-        </section>
-        <div class="prodraw">
-            <div class="prodcol">
-                <img class="procolimg" src="../assets/slide1.jpg">
-                <h2>Logo animation</h2>
-                <h4>An animated 8-20 sec video version of  of your Logo.</h4>
-            </div>
-            <div class="prodcol">
-                <img class="procolimg" src="../assets/slide2.jpg">
-                <h2>Static Websites</h2>
-                <h4>A professional website that describes your Business.</h4>
-            </div>
-            <div class="prodcol">
-                <img class="procolimg" src="../assets/slide3.jpg">
-                <h2>Advertisement Videos</h2>
-                <h4>A Full video production for advertising your business.</h4>
-            </div>
-            <div class="prodcol">
-                <img class="procolimg" src="../assets/slide2.jpg">
-                <h2>Ecommerce Websites</h2>
-                <h4>A Fully functional Ecommerce website to digitalize your business business.</h4>
-            </div>
-        </div>
-        <div class="hiyaye2"></div>
-        <div class="prodbutt">
-            <a href="./src/products.html">Explore products</a>
-        </div>
-    </section>
-
-    <section class="ceo">
-        <h1>What our team says?</h1>
-        <div class="ceocont">
-            <div class="ceoimgcont">
-                <img src="./assets/male-placeholder.jpeg">
-            </div>
-            <div class="ceotext" style="text-align: right;">
-                <h2>Mr Kihlot Hagerbigegn (Founder/CEO)</h2>
-                <h4></h4>
-            </div>
-        </div>
-
-        <div class="ceocont">
-            <div class="ceotext" style="text-align: left;">
-                <h2>Mr Abel Tadesse (Assistant Manager) </h2>
-                <h4></h4>
-            </div>
-            <div class="ceoimgcont">
-                <img src="./assets/male-placeholder1.jfif">
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials">
-        <section class="testcontainer">
-            <h1>Testimonials</h1>
-            <h3>Let’s provide you with the best coffee products planted and harvested from ethiopian loam soil.</h3>
-        </section>
-        <section class="test_row">
-            <section class="test_col">
-                
-                <div class="profcont">
-                    <div class="testprof">
-                        <img src="./assets/ceo1.png">
-                        <div><h4>Lewi Melaku</h4>
-                            <h5>CEO of The United GYM Club</h4>
-                        </div>
-                    </div>
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-quote">
-                        <path
-                            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path
-                            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                    </svg>
-                </div>
-                <div class="testcomm">
-                    <p>The buna was so awesome i can’t even stop drinking mannn. The buna was so awesome i can’t even
-                        stop drinking mannn. The buna was so awesome i can’t even stop drinking mannn.</p>
-                </div>
-            </section>
-
-            <section class="test_col">
-                
-                <div class="profcont">
-                    <div class="testprof">
-                        <img src="./assets/ceo1.png">
-                        <div><h4>Ketsebaot Gizachew</h4>
-                            <h5>CTO of Xenos Technologies</h4>
-                        </div>
-                    </div>
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-quote">
-                        <path
-                            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path
-                            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                    </svg>
-                </div>
-                <div class="testcomm">
-                    <p>The buna was so awesome i can’t even stop drinking mannn. The buna was so awesome i can’t even
-                        stop drinking mannn. The buna was so awesome i can’t even stop drinking mannn.</p>
-                </div>
-            </section>
-
-            <section class="test_col">
-                
-                <div class="profcont">
-                    <div class="testprof">
-                        <img src="./assets/ceo1.png">
-                        <div><h4>Maelaf Habtachin</h4>
-                            <h5>Manager of the WBO</h4>
-                        </div>
-                    </div>
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-quote">
-                        <path
-                            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path
-                            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                    </svg>
-                </div>
-                <div class="testcomm">
-                    <p>The buna was so awesome i can’t even stop drinking mannn. The buna was so awesome i can’t even
-                        stop drinking mannn. The buna was so awesome i can’t even stop drinking mannn.</p>
-                </div>
-            </section>
-
-            <section class="test_col">
-                
-                <div class="profcont">
-                    <div class="testprof">
-                        <img src="./assets/ceo1.png">
-                        <div><h4>Biki</h4>
-                            <h5>CTO of Bikibuy</h4>
-                        </div>
-                    </div>
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-quote">
-                        <path
-                            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path
-                            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                    </svg>
-                </div>
-                <div class="testcomm">
-                    <p>The buna was so awesome i can’t even stop drinking mannn. The buna was so awesome i can’t even
-                        stop drinking mannn. The buna was so awesome i can’t even stop drinking mannn.</p>
-                </div>
-            </section>
-
-            <section class="test_col">
-                
-                <div class="profcont">
-                    <div class="testprof">
-                        <img src="./assets/ceo1.png">
-                        <div><h4>Biki</h4>
-                            <h5>CTO of Bikibuy</h4>
-                        </div>
-                    </div>
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-quote">
-                        <path
-                            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path
-                            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                    </svg>
-                </div>
-                <div class="testcomm">
-                    <p>The buna was so awesome i can’t even stop drinking mannn. The buna was so awesome i can’t even
-                        stop drinking mannn. The buna was so awesome i can’t even stop drinking mannn.</p>
-                </div>
-            </section>
-
-        </section>
-        <div class="hiyaye3"></div>
-    </section>
-
-
-
-
-
-
-
-    <section class="trustedby">
-        <div>
-            <h1>Trusted by:</h1>
-            <div class="sponsors">
-                <img src="../assets/trustby1.webp">
-                <img src="../assets/trustby2.jpg">
-                <img src="../assets/trustby3.jfif">
-                <img src="../assets/trustby4.png">
-            </div>
-        </div>
-        <hr>        
-        <div>
-            <h1>In Partnership with:</h1>
-            <div class="sponsors">
-                <img src="../assets/trustby6.jfif">
-                <img src="../assets/trustby5.jfif">
-                <img src="../assets/trustby5.jfif">
-                <img src="../assets/trustby6.jfif">
-            </div>
-        </div>
-        
-    </section>
-
-
-
-
-
-
-
-
-
-
-    <section class="footercontainer">
-        <div class="upperfooter">
-            <div class="footerbrand">
-                <img src="../assets/coffee.PNG">
-                <h2>Bolale Creatives</h2>
-                <h4>Top rated Digital Service producer in ethiopia.</h4>
-            </div>
-
-            <div class="upperrightfooter">
-                <div class="footerops ">
-                    <h2>Support</h2>
-                    <h4>Resources</h4>
-                    <h4>Pricing</h4>
-                    <h4>Blog</h4>
-                    <h4>Help</h4>
-                </div>
-
-                <div class="soialmedias ">
-                    <h2>Contact Us</h2>
-                    <div class="smlist">
-                        <div class="smeachlist">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-phone-call mt-[3px]">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                                <path d="M14.05 2a9 9 0 0 1 8 7.94" />
-                                <path d="M14.05 6A5 5 0 0 1 18 10" />
-                            </svg>
-                            <h4>+251973340691</h4>
-                        </div>
-
-                        <div class="smeachlist" id="telegramtrigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-send mt-[3px]">
-                                <path d="m22 2-7 20-4-9-9-4Z" />
-                                <path d="M22 2 11 13" />
-                            </svg>
-                            <h4>Telegram</h4>
-                        </div>
-
-                        <div class="smeachlist" id="Emailtrigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-mail mt-[3px]">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <h4>Email</h4>
-                        </div>
-
-                        <div class="smeachlist" id="facebooktrigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-facebook mt-[3px]">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                            </svg>
-                            <h4>Facebook</h4>
-                        </div>
-
-                        <div class="smeachlist" id="xtrigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-twitter mt-[3px]">
-                                <path
-                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                            </svg>
-                            <h4>X / Twitter</h4>
-                        </div>
-
-                        
-
-                        <div class="smeachlist" id="linkedintrigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-linkedin mt-[3px]">
-                                <path
-                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                                <rect width="4" height="12" x="2" y="9" />
-                                <circle cx="4" cy="4" r="2" />
-                            </svg>
-                            <h4>Linked in</h4>
-                        </div>
-                    </div>
+            <!-- Navigation & Support (3 Cols) -->
+            <div class="lg:col-span-3">
+                <h4 class="text-xs font-bold text-zinc-400 tracking-[0.2em] uppercase mb-4">
+                    Quick Links
+                </h4>
+                <div class="text-sm font-medium text-zinc-300 flex flex-col gap-1">
+                    <a href="/services.html" class="hover:text-brandGreen transition-colors">Our Services</a>
+                    <a href="/Prices.html" class="hover:text-brandGreen transition-colors">Pricing & Packages</a>
+                    <a href="/portfolio.html" class="hover:text-brandGreen transition-colors">Selected Portfolio</a>
+                    <a href="/Contact.html" class="hover:text-brandGreen transition-colors">Request a Quote</a>
                 </div>
             </div>
         </div>
 
-        <div class="lowerfooter">
-            <div>
-                <h2>Brand your company with us. </span>
-                </h2>
-                <h4>Lets ship you the fabullous designs.</h4>
-                <h3> ©2024 Bolale Studios. All rights reserved.</h3>
-
-            </div>
-
+        <!-- Copyright Strip -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+            <p>&copy; 2026 Bolale Creatives Studio. All rights reserved.</p>
+            <p>Addis Ababa, Ethiopia</p>
         </div>
-    </section>
+    </footer>
 
-</body>
+    <!-- FLOATING TELEGRAM BUTTON -->
+    <a href="https://t.me/bikiyam" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 w-13 h-13 p-3.5 bg-brandGreen hover:bg-emerald-400 text-black rounded-full shadow-xl shadow-brandGreen/20 transition-all duration-300 hover:scale-105 flex items-center justify-center group" aria-label="Message Bolale Creatives on Telegram">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span class="absolute right-16 bg-zinc-950 border border-white/15 text-white font-semibold text-xs py-1.5 px-3 rounded-lg opacity-0 translate-x-2 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap shadow-lg">
+            Find Us On Telegram
+        </span>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Close mobile menu when clicking a link
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Smooth Scroll Reveal Observer (choreographed entrance)
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal-block').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 3. Navbar Backdrop & Top Scroll Progress Bar
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scrollProgress');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+                if (scrollProgress) {
+                    scrollProgress.style.width = `${scrollPercent}%`;
+                }
+
+                if (navbar) {
+                    if (scrollTop > 24) {
+                        navbar.classList.add('bg-[#040905]/85', 'backdrop-blur-xl', 'border-white/[0.08]');
+                        navbar.classList.remove('border-transparent');
+                    } else {
+                        navbar.classList.remove('bg-[#040905]/85', 'backdrop-blur-xl', 'border-white/[0.08]');
+                        navbar.classList.add('border-transparent');
+                    }
+                }
+            }, { passive: true });
+        });
 
 
-<script>
-    document.getElementById("Emailtrigger").addEventListener("click", function() {
-        window.location.href = "https://mail.google.com";
-    });
-    
-    document.getElementById("facebooktrigger").addEventListener("click", function() {
-        window.location.href = "https://www.facebook.com";
-    });
-    document.getElementById("xtrigger").addEventListener("click", function() {
-        window.location.href = "https://x.com";
-    });
-    document.getElementById("telegramtrigger").addEventListener("click", function() {
-        window.location.href = "https://web.telegram.org";
-    });
-    document.getElementById("linkedintrigger").addEventListener("click", function() {
-        window.location.href = "https://www.linkedin.com";
-    });
-    
-    
+
+
+
+
+
+
+        const hero = document.querySelector("#hero-image");
+        const image = hero.querySelector(".hero-img");
+
+        hero.addEventListener("mousemove", (e) => {
+            const rect = hero.getBoundingClientRect();
+
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+
+            const rotateY = (x - 0.5) * 8;
+            const rotateX = (0.5 - y) * 8;
+
+            hero.style.transform = `
+                perspective(1200px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+            `;
+
+            image.style.transform = `
+                scale(1.12)
+                translate(${(0.5 - x) * 15}px, ${(0.5 - y) * 15}px)
+            `;
+        });
+
+        hero.addEventListener("mouseleave", () => {
+            hero.style.transform = `
+                perspective(1200px)
+                rotateX(0deg)
+                rotateY(0deg)
+            `;
+
+            image.style.transform = "scale(1) translate(0, 0)";
+        });
+
+
+
+
+
+
+
+        const mobileHero = document.querySelector("#hero-image-mobile");
+        const mobileImg = mobileHero.querySelector(".hero-mobile-img");
+
+        mobileHero.addEventListener("touchstart", () => {
+            mobileImg.style.transform = "scale(1.08)";
+        }, { passive: true });
+
+        mobileHero.addEventListener("touchend", () => {
+            mobileImg.style.transform = "scale(1)";
+        });
     </script>
-
-
+</body>
 </html>

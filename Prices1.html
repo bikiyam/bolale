@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolale Creatives | Pricing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/bolaleB.png">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#030a04',
+                        brandGreen: {
+                            DEFAULT: '#22c55e',
+                            glow: '#15803d',
+                            light: '#bbf7d0',
+                            dark: '#052e16'
+                        },
+                        brandYellow: {
+                            DEFAULT: '#eab308',
+                            glow: '#ca8a04',
+                            light: '#fef08a'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-green': '0 0 25px rgba(34, 197, 94, 0.25)',
+                        'glow-yellow': '0 0 35px rgba(234, 179, 8, 0.4)',
+                        'glow-phone': '0 0 40px rgba(34, 197, 94, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #030a04;
+            background-image: 
+                radial-gradient(circle at 50% 10%, #082f14 0%, #030a04 45%),
+                radial-gradient(circle at 10% 40%, #021a0a 0%, #030a04 35%),
+                radial-gradient(circle at 90% 70%, #042d11 0%, #030a04 40%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Pulse and shake animations for interactive phone widgets */
+        @keyframes phonePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(34, 197, 94, 0.6); }
+        }
+        .phone-pulse {
+            animation: phonePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes ringShake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-8deg); }
+            20%, 40%, 60%, 80% { transform: rotate(8deg); }
+        }
+        .ring-shake {
+            animation: ringShake 0.6s infinite ease-in-out;
+        }
+
+        /* Smooth shine animation for premium badge */
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 200%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: translateX(-100%) rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        .shine-effect:hover::after {
+            animation: shine 1.2s ease-in-out;
+        }
+    </style>
+</head>
+
+
+<body class="text-white min-h-screen flex flex-col justify-between selection:bg-brandGreen selection:text-black antialiased relative overflow-x-hidden">
+    
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-black border-b border-zinc-900 px-4 py-2 lg:py-4 transition-all duration-300">
+        <div class="scroll-progress"></div>
+        <div class="flex items-center justify-between mx-2 lg:mx-6">
+            <a href="/index.html" class="flex items-center gap-3 group">
+                <img src="/assets/bolaleB.png" alt="" class="w-10 h-10 lg:w-12 lg:h-12 rounded-xl">
+                <div>
+                    <span class="text-[14px] lg:text-lg font-black tracking-wider text-white group-hover:text-brandGreen transition-colors leading-none">BOLALE</span>
+                    <span class="text-[14px] lg:text-xs font-bold text-slate-400 block tracking-widest uppercase -mt-1">CREATIVES</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-5 lg:gap-8 text-sm font-semibold tracking-wide text-slate-300">
+                <a href="/index.html" class="hover:text-brandGreen transition-colors">
+                    <span class="block lg:hidden">H</span>
+                    <span class="hidden lg:block">Home</span>
+                </a>
+                <a href="/about.html" class="hover:text-brandGreen transition-colors">
+                    <span class="block lg:hidden">A</span>
+                    <span class="hidden lg:block">About Us</span></a>
+                <a href="/services.html" class="hover:text-brandGreen transition-colors">
+                    <span class="block lg:hidden">S</span>
+                    <span class="hidden lg:block">Services</span></a>
+                <a href="/Prices.html" class="hover:text-brandGreen transition-colors">
+                    <span class="block lg:hidden">P</span>
+                    <span class="hidden lg:block">Pricing</span></a>
+                <a href="/Contact.html" class="hover:text-brandGreen transition-colors font-medium text-brandYellow">
+                    <span class="block lg:hidden">C</span>
+                    <span class="hidden lg:block">Contact Us</span></a>
+                <a href="/portfolio.html" class="relative overflow-hidden bg-brandGreen/10 border border-brandGreen hover:bg-brandGreen hover:text-black text-brandGreen font-bold px-4 py-2 rounded-xl text-xs md:text-sm tracking-wide transition-all duration-300 flex items-center gap-2 shadow-inner">
+                    <span class="block lg:hidden">P</span>
+                    <span class="hidden lg:block">Portfolio</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <div class="grid grid-cols-12 pt-12 pb-36 px-12">
+        <div class=" mt-24 lg:mt-64 pb-48 col-span-12 lg:col-span-7">
+            <h4 class="text-zinc-400 font-semibold text-lg">Welcome to <span class="font-black ">Bolale Creatives',</span></h4>
+            <h2 class="text-7xl font-black mb-12">PRICING SECTION</h2>
+            <h4 class="text-zinc-400 pb-8">where the digital works are done to their limits by habesha professionals. We are a group of youngsters professional in our own skills, teaming up to create the best ethiopian company that can handle the ethiopian demand for digital services, like website development, Video Editing, Motion designing and Graphics Designing. We look forward to penetrating the market and dominating it with the best and quality works we can provide, and level up the current ethiopian culture of low end quality works on this digital era.</h4>
+            <a href="/services.html" class="text-black py-4 px-8 bg-brandGreen font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all duration-300 hover:scale-105 hover:bg-brandGreen/70 text-center">Explore Services</a>
+        </div>
+        <div class="mx-auto relative col-span-5 hidden lg:block">
+            <img src="/assets/bolaleB.png" class="w-full h-full object-cover p-0 pr-12">
+        </div>
+    </div>
+
+
+
+    <!-- MAIN CONTENT - PACKAGES SHOWCASE SECTION -->
+    <main id="packages-section" class="max-w-[1500px] mx-auto px-4 py-12 md:py-20 w-full flex-grow flex flex-col justify-center border-t border-zinc-900">
+        
+        <!-- Header Showcase Section -->
+        <header class="text-center mb-12 relative">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto mb-6">
+                <!-- Left Icon (Browser & Globe) -->
+                <div class="hidden md:flex items-center justify-center p-4 rounded-2xl bg-brandGreen-dark/40 border border-brandGreen/20 shadow-glow-green text-brandGreen transition-all duration-300 hover:scale-105">
+                    <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253m0 0L3 12m18 0l-1.716 2.253"></path>
+                    </svg>
+                </div>
+
+                <!-- Central Title -->
+                <div class="flex-grow">
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-none select-none">
+                        <span class="text-brandGreen text-transparent bg-clip-text bg-gradient-to-r from-brandGreen to-emerald-400">WEBSITE </span>PACKAGES
+                    </h2>
+                    <p class="text-base md:text-lg font-medium mt-3 text-slate-300 tracking-wide">
+                        Quality • Fast Delivery • Domain + Hosting
+                    </p>
+                </div>
+
+                <!-- Right Icon (E-Commerce Store) -->
+                <div class="hidden md:flex items-center justify-center p-4 rounded-2xl bg-amber-950/20 border border-brandYellow/20 shadow-glow-yellow text-brandYellow transition-all duration-300 hover:scale-105">
+                    <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72M6.75 18h3.5a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75h-3.5a.75.75 0 00-.75.75v3.75c0 .414.336.75.75.75z"></path>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pricing Grid section as per "website package.jpg" -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-stretch mb-12">
+
+            <!-- BASIC PLAN CARD -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950/70 border-2 border-brandGreen-glow/40 hover:border-brandGreen rounded-3xl p-6 md:p-8 transition-all duration-300 hover:shadow-glow-green hover:-translate-y-1 scale-90">
+                <div>
+                    <!-- Best Choice Badge/Ribbon -->
+                    <div class="absolute -top-3 right-6 z-20">
+                        <div class="bg-brandGreen text-black text-[10px] font-extrabold tracking-widest px-3 py-1.5 rounded-md shadow-md flex items-center gap-1 animate-pulse">
+                            <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                            </svg>
+                            Special Offer
+                        </div>
+                    </div>
+                    <div class="text-center mb-6">
+                        <p class="text-slate-400 text-sm font-semibold tracking-wide uppercase">Portfolio Website</p>
+                        <!-- Dynamic price block -->
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-brandGreen mt-2 tracking-tight transition-all duration-300" data-price-inr="₹ 4,999" data-price-usd="$ 69">
+                            14,999 <span class="text-2xl">birr</span>
+                        </h3>
+                    </div>
+
+                    <!-- "INCLUDES:" Label exactly as reference -->
+                    <div class="mb-5">
+                        <span class="inline-block bg-brandGreen/20 text-brandGreen text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+                            INCLUDES:
+                        </span>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-4 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>1-3 Page Website</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting (1 Year)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Mobile, tablet and desktop responsiveness</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Basic Plan', '₹ 4,999')" class="w-full py-3 mb-6 bg-brandGreen/10 hover:bg-brandGreen hover:text-black border border-brandGreen text-brandGreen font-bold rounded-xl transition-all duration-300 shadow-md">
+                        Choose Basic Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandGreen text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 3-5 Days</span>
+                    </div>
+                </div>
+            </div>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- BASIC PLAN CARD -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950/70 border-2 border-brandGreen-glow/40 hover:border-brandGreen rounded-3xl p-6 md:p-8 transition-all duration-300 hover:shadow-glow-green hover:-translate-y-1">
+                <div>
+                    <!-- Header Badging -->
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-brandGreen text-black text-xs font-bold uppercase tracking-widest px-6 py-1.5 rounded-full">
+                            Basic Plan
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <p class="text-slate-400 text-sm font-semibold tracking-wide uppercase">Basic Website</p>
+                        <!-- Dynamic price block -->
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-brandGreen mt-2 tracking-tight transition-all duration-300" data-price-inr="₹ 4,999" data-price-usd="$ 69">
+                            17,999 <span class="text-2xl">birr</span>
+                        </h3>
+                    </div>
+
+                    <!-- "INCLUDES:" Label exactly as reference -->
+                    <div class="mb-5">
+                        <span class="inline-block bg-brandGreen/20 text-brandGreen text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+                            INCLUDES:
+                        </span>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-4 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>1-3 Page Website</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Business Information,<br> Contact Address</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>UI/UX Design</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting (1 Year)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Mobile, tablet and desktop responsiveness</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Basic Plan', '₹ 4,999')" class="w-full py-3 mb-6 bg-brandGreen/10 hover:bg-brandGreen hover:text-black border border-brandGreen text-brandGreen font-bold rounded-xl transition-all duration-300 shadow-md">
+                        Choose Basic Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandGreen text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 5-7 Days</span>
+                    </div>
+                </div>
+            </div>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- STANDARD PLAN CARD (Highlighted Choice) -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950 border-2 border-brandYellow rounded-3xl p-6 md:p-8 transition-all duration-300 shadow-glow-yellow scale-100 lg:scale-105 z-10">
+                
+                <!-- Best Choice Badge/Ribbon -->
+                <div class="absolute -top-3 right-6 z-20">
+                    <div class="bg-brandGreen text-black text-[10px] font-extrabold tracking-widest px-3 py-1.5 rounded-md shadow-md flex items-center gap-1 animate-pulse">
+                        <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        BEST CHOICE
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Header Badging -->
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-brandYellow text-black text-xs font-bold uppercase tracking-widest px-6 py-1.5 rounded-full">
+                            Standard Plan
+                        </span>
+                    </div>
+                    <div class="text-center mb-5">
+                        <p class="text-slate-400 text-sm font-semibold tracking-wide uppercase">Most Recommended</p>
+                        <!-- Price block including discount highlights -->
+                        <div class="mt-2 flex flex-col items-center gap-1">
+                            <h3 class="text-4xl md:text-5xl font-extrabold text-brandYellow tracking-tight transition-all duration-300" data-price-inr="₹ 6,999" data-price-usd="$ 99">
+                                24,999  <span class="text-2xl">birr</span>
+                            </h3>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-slate-500 line-through text-sm font-semibold transition-all duration-300" data-orig-inr="₹ 7,499" data-orig-usd="$ 119">
+                                    30,000 birr
+                                </span>
+                                <span class="bg-brandGreen text-black text-[10px] font-black px-2 py-0.5 rounded-md transition-all duration-300" data-save-inr="SAVE ₹ 500!" data-save-usd="SAVE $ 20!">
+                                    SAVE 5000 birr!
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Feature Box verbatim to reference -->
+                    <div class="bg-brandYellow/15 border border-brandYellow/40 rounded-xl p-3.5 mb-5 flex items-center gap-3">
+                        <span class="text-2xl animate-bounce">🎁</span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase leading-none">EVERYTHING IN BASIC +</p>
+                            <h4 class="text-xs md:text-sm font-extrabold text-brandYellow mt-1">2 EXTRA PAGES FREE!</h4>
+                        </div>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-3 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>
+                                3-5 Pages <span class="text-brandGreen font-bold underline decoration-brandGreen/45">+ 1 Extra Page</span>
+                                <span class="block text-xs text-slate-400 font-normal mt-0.5">(Home, Menu, About, Contact)</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span><span>Business Information,<br> Contact Address</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>UI/UX Design (2 Design Options) </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting (1 Year) </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Mobile, tablet and desktop responsiveness </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Basic SEO Setup</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Standard Plan', '₹ 6,999')" class="w-full py-3 mb-6 bg-brandYellow hover:bg-yellow-500 text-black font-extrabold rounded-xl transition-all duration-300 shadow-md shine-effect overflow-hidden relative">
+                        Choose Standard Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandYellow text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 1-2 Weeks</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+            <!-- PREMIUM PLAN CARD -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950/70 border-2 border-brandGreen-glow/40 hover:border-brandGreen rounded-3xl p-6 md:p-8 transition-all duration-300 hover:shadow-glow-green hover:-translate-y-1">
+                <div>
+                    <!-- Header Badging -->
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest px-6 py-1.5 rounded-full">
+                            Premium Plan
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <p class="text-slate-400 text-sm font-semibold tracking-wide uppercase">Best Value</p>
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-emerald-400 mt-2 tracking-tight transition-all duration-300" data-price-inr="₹ 9,999" data-price-usd="$ 139">
+                            39,999 <span class="text-2xl">birr</span>
+                        </h3>
+                    </div>
+
+                    <!-- "EVERYTHING IN STANDARD +" Label verbatim to reference -->
+                    <div class="mb-5">
+                        <span class="inline-block bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+                            EVERYTHING IN STANDARD +
+                        </span>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-3 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Upto 7 Pages Website</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>UI/UX Design <span class="text-brandYellow">(2 Options)</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Fast Loading Optimization</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting <span class="text-brandYellow">(1 year)</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span><span class="text-brandYellow"></span>Google Maps</span> Integration</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Priority Support</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Premium Plan', '₹ 9,999')" class="w-full py-3 mb-6 bg-emerald-500/10 hover:bg-emerald-500 hover:text-black border border-emerald-500 text-emerald-400 font-bold rounded-xl transition-all duration-300 shadow-md">
+                        Choose Premium Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandGreen text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 2-3 Weeks</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NOTE BAR verbatim to reference "website package.jpg" -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl md:rounded-full py-4 px-6 md:px-8 flex flex-col md:flex-row items-center gap-4 transition-all hover:border-zinc-700">
+            <!-- Handshake icon block -->
+            <div class="text-brandYellow animate-pulse">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1 1 0 011.218-.456l3.074 1.23a1 1 0 01.523.54l1.378 4.137M12 18.75h-3m3 0h3m-3 0v-1.5m0 1.5H9m3 0h3m-6-1.5h6m-6-1.5h6m-6-1.5h6m-6-1.5h6M3.75 12h16.5a1.5 1.5 0 011.5 1.5v3.75a1.5 1.5 0 01-1.5 1.5H3.75a1.5 1.5 0 01-1.5-1.5V13.5A1.5 1.5 0 013.75 12z"></path>
+                </svg>
+            </div>
+            <!-- Note content -->
+            <p class="text-xs md:text-sm text-slate-300 text-center md:text-left tracking-wide">
+                <span class="text-brandYellow font-bold uppercase mr-1">NOTE:</span> Domain is for 1 Year. Hosting is included as per the plan you choose.
+            </p>
+        </div>
+
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       <main id="packages-section" class="max-w-[1500px] mx-auto px-4 py-12 md:py-20 w-full flex-grow flex flex-col justify-center border-t border-zinc-900">
+        
+        <!-- Header Showcase Section -->
+        <header class="text-center mb-12 relative">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto mb-6">
+                <!-- Left Icon (Browser & Globe) -->
+                <div class="hidden md:flex items-center justify-center p-4 rounded-2xl bg-brandGreen-dark/40 border border-brandGreen/20 shadow-glow-green text-brandGreen transition-all duration-300 hover:scale-105">
+                    <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253m0 0L3 12m18 0l-1.716 2.253"></path>
+                    </svg>
+                </div>
+
+                <!-- Central Title -->
+                <div class="flex-grow">
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight uppercase leading-none select-none">
+                        <span class="text-brandGreen text-transparent bg-clip-text bg-gradient-to-r from-brandGreen to-emerald-400">Logo Design </span>PACKAGES
+                    </h2>
+                    <p class="text-base md:text-lg font-medium mt-3 text-slate-300 tracking-wide">
+                        Quality • Fast Delivery
+                    </p>
+                </div>
+
+                <!-- Right Icon (E-Commerce Store) -->
+                <div class="hidden md:flex items-center justify-center p-4 rounded-2xl bg-amber-950/20 border border-brandYellow/20 shadow-glow-yellow text-brandYellow transition-all duration-300 hover:scale-105">
+                    <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72M6.75 18h3.5a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75h-3.5a.75.75 0 00-.75.75v3.75c0 .414.336.75.75.75z"></path>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pricing Grid section as per "website package.jpg" -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-12 mx-auto">
+
+            <!-- BASIC PLAN CARD -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950/70 border-2 border-brandGreen-glow/40 hover:border-brandGreen rounded-3xl p-6 md:p-8 transition-all duration-300 hover:shadow-glow-green hover:-translate-y-1">
+                <div>
+                    <!-- Header Badging -->
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-brandGreen text-black text-xs font-bold uppercase tracking-widest px-6 py-1.5 rounded-full">
+                            Basic Plan
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <p class="text-white text-sm font-semibold tracking-wide uppercase">Logo Design</p>
+                        <!-- Dynamic price block -->
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-brandGreen mt-2 tracking-tight transition-all duration-300" data-price-inr="₹ 4,999" data-price-usd="$ 69">
+                            5,999 <span class="text-2xl">birr</span>
+                        </h3>
+                    </div>
+                    <!-- "INCLUDES:" Label exactly as reference -->
+                    <div class="mb-5">
+                        <span class="inline-block bg-brandGreen/20 text-brandGreen text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+                            INCLUDES:
+                        </span>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-4 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>1-3 Page Website</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Business Information,<br> Contact Address</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>UI/UX Design</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting (1 Year)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandGreen mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Mobile, tablet and desktop responsiveness</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Basic Plan', '₹ 4,999')" class="w-full py-3 mb-6 bg-brandGreen/10 hover:bg-brandGreen hover:text-black border border-brandGreen text-brandGreen font-bold rounded-xl transition-all duration-300 shadow-md">
+                        Choose Basic Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandGreen text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 5-7 Days</span>
+                    </div>
+                </div>
+            </div>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- STANDARD PLAN CARD (Highlighted Choice) -->
+            <div class="group relative flex flex-col justify-between bg-zinc-950 border-2 border-brandYellow rounded-3xl p-6 md:p-8 transition-all duration-300 shadow-glow-yellow scale-100 lg:scale-105 z-10">
+                
+                <!-- Best Choice Badge/Ribbon -->
+                <div class="absolute -top-3 right-6 z-20">
+                    <div class="bg-brandGreen text-black text-[10px] font-extrabold tracking-widest px-3 py-1.5 rounded-md shadow-md flex items-center gap-1 animate-pulse">
+                        <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        BEST CHOICE
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Header Badging -->
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-brandYellow text-black text-xs font-bold uppercase tracking-widest px-6 py-1.5 rounded-full">
+                            Standard Plan
+                        </span>
+                    </div>
+                    <div class="text-center mb-5">
+                        <p class="text-slate-400 text-sm font-semibold tracking-wide uppercase">Most Recommended</p>
+                        <!-- Price block including discount highlights -->
+                        <div class="mt-2 flex flex-col items-center gap-1">
+                            <h3 class="text-4xl md:text-5xl font-extrabold text-brandYellow tracking-tight transition-all duration-300" data-price-inr="₹ 6,999" data-price-usd="$ 99">
+                                24,999  <span class="text-2xl">birr</span>
+                            </h3>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-slate-500 line-through text-sm font-semibold transition-all duration-300" data-orig-inr="₹ 7,499" data-orig-usd="$ 119">
+                                    30,000 birr
+                                </span>
+                                <span class="bg-brandGreen text-black text-[10px] font-black px-2 py-0.5 rounded-md transition-all duration-300" data-save-inr="SAVE ₹ 500!" data-save-usd="SAVE $ 20!">
+                                    SAVE 5000 birr!
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Feature Box verbatim to reference -->
+                    <div class="bg-brandYellow/15 border border-brandYellow/40 rounded-xl p-3.5 mb-5 flex items-center gap-3">
+                        <span class="text-2xl animate-bounce">🎁</span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase leading-none">EVERYTHING IN BASIC +</p>
+                            <h4 class="text-xs md:text-sm font-extrabold text-brandYellow mt-1">2 EXTRA PAGES FREE!</h4>
+                        </div>
+                    </div>
+
+                    <!-- Bullet point list -->
+                    <ul class="space-y-3 text-sm font-medium text-slate-200 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>
+                                3-5 Pages <span class="text-brandGreen font-bold underline decoration-brandGreen/45">+ 1 Extra Page</span>
+                                <span class="block text-xs text-slate-400 font-normal mt-0.5">(Home, Menu, About, Contact)</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span><span>Business Information,<br> Contact Address</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>UI/UX Design (2 Design Options) </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Domain + Hosting (1 Year) </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Mobile, tablet and desktop responsiveness </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 text-brandYellow mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span>Basic SEO Setup</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer element and Call To Action -->
+                <div>
+                    <!-- Custom added interactive Select Plan button -->
+                    <button onclick="openBookingModal('Standard Plan', '₹ 6,999')" class="w-full py-3 mb-6 bg-brandYellow hover:bg-yellow-500 text-black font-extrabold rounded-xl transition-all duration-300 shadow-md shine-effect overflow-hidden relative">
+                        Choose Standard Plan
+                    </button>
+
+                    <div class="flex items-center justify-center gap-2 pt-4 border-t border-zinc-800 text-brandYellow text-xs font-semibold tracking-wide">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Delivery: 1-2 Weeks</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NOTE BAR verbatim to reference "website package.jpg" -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl md:rounded-full py-4 px-6 md:px-8 flex flex-col md:flex-row items-center gap-4 transition-all hover:border-zinc-700">
+            <!-- Handshake icon block -->
+            <div class="text-brandYellow animate-pulse">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1 1 0 011.218-.456l3.074 1.23a1 1 0 01.523.54l1.378 4.137M12 18.75h-3m3 0h3m-3 0v-1.5m0 1.5H9m3 0h3m-6-1.5h6m-6-1.5h6m-6-1.5h6m-6-1.5h6M3.75 12h16.5a1.5 1.5 0 011.5 1.5v3.75a1.5 1.5 0 01-1.5 1.5H3.75a1.5 1.5 0 01-1.5-1.5V13.5A1.5 1.5 0 013.75 12z"></path>
+                </svg>
+            </div>
+            <!-- Note content -->
+            <p class="text-xs md:text-sm text-slate-300 text-center md:text-left tracking-wide">
+                <span class="text-brandYellow font-bold uppercase mr-1">NOTE:</span> Domain is for 1 Year. Hosting is included as per the plan you choose.
+            </p>
+        </div>
+
+    </main>
+
+
+</body>
